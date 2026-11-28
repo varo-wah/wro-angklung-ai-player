@@ -15,6 +15,8 @@ export interface PreferenceStore {
 export interface PreviewAudio {
   ensureReady(): Promise<void>;
   playNote(note: string, durationSeconds: number, strength: number): void;
+  prepareInstrumental(path: string): Promise<(offsetSeconds: number, level: number) => void>;
+  setInstrumentalLevel(level: number): void;
   playBackingNote(note: string, duration: number, strength: number): void;
   setMuted(muted: boolean): void;
   stopAll(): void;

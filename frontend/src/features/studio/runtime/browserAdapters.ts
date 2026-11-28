@@ -25,12 +25,22 @@ export function createBrowserPorts(): StudioPorts {
     },
     audio: {
       ensureReady: () => {
+        if (audioOwner && audioOwner !== owner) browserAudio.stopInstrumental();
         audioOwner = owner;
         browserAudio.setMuted(muted);
         return browserAudio.ensureReady();
       },
       playNote: (note, duration, strength) => {
         if (audioOwner === owner) browserAudio.playNote(note, duration, strength);
+      },
+      prepareInstrumental: async path => {
+        const start = await browserAudio.prepareInstrumental(path);
+        return (offset, level) => {
+          if (audioOwner === owner) start(offset, level);
+        };
+      },
+      setInstrumentalLevel: level => {
+        if (audioOwner === owner) browserAudio.setInstrumentalLevel(level);
       },
       playBackingNote: (note, duration, strength) => {
         if (audioOwner === owner) browserAudio.playBackingNote(note, duration, strength);

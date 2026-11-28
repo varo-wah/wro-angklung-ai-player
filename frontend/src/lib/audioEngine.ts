@@ -33,6 +33,55 @@ export class AudioEngine {
   private activeHtmlAudio = new Set<HTMLAudioElement>();
   private noteVoices = new Map<string, () => void>();
 
+  // Retain one decoded tempo. A rejected download can be retried with Play.
+  private cachedInstrumental: { path: string; buffer: Promise<AudioBuffer> } | null = null;
+  private instrumentalVoice: { source: AudioBufferSourceNode; gain: GainNode } | null = null;
+
+  async prepareInstrumental(path: string) {
+    const context = this.getContext();
+    if (this.cachedInstrumental?.path !== path) {
+      const buffer = fetch(path).then(async response => {
+        if (!response.ok) throw new Error("Instrumental unavailable");
+        return context.decodeAudioData(await response.arrayBuffer());
+      });
+      this.cachedInstrumental = { path, buffer };
+    }
+    const cached = this.cachedInstrumental;
+    let buffer: AudioBuffer;
+    try {
+      buffer = await cached.buffer;
+    } catch {
+      if (this.cachedInstrumental === cached) this.cachedInstrumental = null;
+      throw new Error("The instrumental could not load. Retry Play or turn off speaker accompaniment.");
+    }
+    return (offsetSeconds: number, level: number) => {
+      if (this.muted || offsetSeconds >= buffer.duration) return;
+      this.stopInstrumental();
+      const source = context.createBufferSource();
+      const gain = context.createGain();
+      source.buffer = buffer;
+      gain.gain.value = level;
+      source.connect(gain);
+      gain.connect(context.destination);
+      this.instrumentalVoice = { source, gain };
+      source.onended = () => {
+        source.disconnect();
+        gain.disconnect();
+        if (this.instrumentalVoice?.source === source) this.instrumentalVoice = null;
+      };
+      source.start(context.currentTime, offsetSeconds);
+    };
+  }
+
+  setInstrumentalLevel(level: number): void {
+    if (this.instrumentalVoice) this.instrumentalVoice.gain.gain.value = level;
+  }
+
+  stopInstrumental(): void {
+    this.instrumentalVoice?.source.stop();
+    this.instrumentalVoice = null;
+  }
+
   async ensureReady(): Promise<void> {
     if (this.muted) return;
     const AudioContextClass = window.AudioContext ?? window.webkitAudioContext;
@@ -123,6 +172,7 @@ export class AudioEngine {
   }
 
   stopAll(): void {
+    this.stopInstrumental();
     for (const oscillator of this.activeOscillators) {
       try {
         oscillator.stop();

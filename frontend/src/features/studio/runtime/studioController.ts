@@ -1,4 +1,4 @@
-import { buildSpeakerPart, isSpeakerNote } from "../../../lib/speakerPart";
+import { buildSpeakerPart, instrumentalPath, isSpeakerNote } from "../../../lib/speakerPart";
 import type { SongNote } from "../../../lib/songTypes";
 import { getVisibleCatalogSongs } from "../../../lib/songCatalog";
 import { buildScheduleFromBuiltInSong } from "../../../lib/scheduleBuilder";
@@ -10,6 +10,9 @@ import type { LoadedSong, SongCatalogEntry } from "../../../lib/songTypes";
 import type { ActuatorSchedule } from "../../../lib/types";
 import { defaultPreferences, parsePreferences, normalizeInterfaceScale, normalizeQueueWidth } from "./preferences";
 import type { PreviewPlayback, StudioPorts, StudioPreferences } from "./ports";
+
+// Match the mastered instrumental to the quieter synthesized angklung in computer preview.
+const PREVIEW_INSTRUMENTAL_GAIN = 0.18;
 
 export type QueueEntry = { key: number; songId: string };
 export type RepeatMode = "off" | "all" | "one";
@@ -151,7 +154,7 @@ export class StudioController {
     return () => this.listeners.delete(listener);
   };
 
-  initialize = async (): Promise<void> => {
+  initialize = async (instrumentalDemoId?: string): Promise<void> => {
     if (this.initialized || this.disposed) return;
     this.initialized = true;
     let preferences = defaultPreferences();
@@ -161,7 +164,8 @@ export class StudioController {
       this.publish({ storageWarning: "Saved preferences could not be read. This session will still work." });
     }
     this.ports.audio.setMuted(preferences.muted);
-    this.publish({ preferences });
+    if (instrumentalDemoId) preferences = { ...preferences, lastSongId: instrumentalDemoId };
+    this.publish({ preferences, speakerBacking: Boolean(instrumentalDemoId) });
     await this.reloadCatalog();
   };
 
@@ -255,6 +259,10 @@ export class StudioController {
       }
       const current = () => !this.disposed && request === this.playbackRequest;
       const robot = this.robot;
+      const track = this.snapshot.speakerBacking ? instrumentalPath(this.snapshot.selectedSongId, this.snapshot.preferences.tempo) : null;
+      // Decode before arming a buffered robot. A late result never starts either output.
+      const startInstrumental = track && !this.snapshot.preferences.muted ? await this.ports.audio.prepareInstrumental(track) : null;
+      if (!current()) return;
       const robotLevel = this.snapshot.preferences.volume / 100;
       const outputSchedule = robot && this.bufferedRobot && robotLevel !== 1 ? { ...schedule, commands: schedule.commands.map(
         command => ({ ...command, strength: command.strength * robotLevel })) } : schedule;
@@ -296,8 +304,10 @@ export class StudioController {
           if (this.snapshot.repeat === "one") void this.transitionTo(this.snapshot.queueIndex, true);
           else void this.advance(true);
         },
-      }, this.speakerNotes);
+      }, track ? [] : this.speakerNotes);
       this.publish({ playback: "playing" });
+      if (!current()) return;
+      startInstrumental?.(fromSeconds, robot ? 1 : PREVIEW_INSTRUMENTAL_GAIN * this.snapshot.preferences.volume / 100);
       this.engine.play(fromSeconds);
       if (!current()) return;
       const id = this.snapshot.selectedSongId;
@@ -407,6 +417,8 @@ export class StudioController {
     const restart = this.bufferedRobot && this.robot?.connected && ["playing", "starting"].includes(this.snapshot.playback);
     if (restart) this.pause();
     this.publish({ preferences: { ...this.snapshot.preferences, volume } });
+    if (!this.robot && this.snapshot.speakerBacking && instrumentalPath(this.snapshot.selectedSongId, this.snapshot.preferences.tempo))
+      this.ports.audio.setInstrumentalLevel(PREVIEW_INSTRUMENTAL_GAIN * volume / 100);
     this.persist();
     if (restart) void this.play();
   };

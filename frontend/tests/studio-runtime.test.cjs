@@ -645,6 +645,7 @@ test('shared browser audio rejects commands and late stops from a replaced contr
     ensureReady() { return Promise.resolve(); }
     setMuted(muted) { activity.muted = muted; }
     stopAll() { activity.stops++; }
+    stopInstrumental() {}
     playNote(note) { activity.notes.push(note); }
   }
   const { createBrowserPorts } = load('src/features/studio/runtime/browserAdapters.ts', {}, {
@@ -878,4 +879,67 @@ test('speaker backing uses scored timing while both robot transports receive onl
     assert.ok(h.controller.getSnapshot().schedule.commands.some(n => n.note === 'G3'));
     h.controller.dispose();
   }
+});
+
+test('Viva instrumental matches play, pause, seek, tempo and queue with a melody-only rack', async () => {
+  const h = harness({catalog: [entry('viva_la_vida'), entry('b')]});
+  const starts = [], levels = [];
+  h.ports.audio.prepareInstrumental = async path => (offset, volume) => starts.push({path, offset, volume});
+  h.ports.audio.setInstrumentalLevel = level => levels.push(level);
+  await h.controller.initialize();
+  h.controller.setSpeakerBacking(true);
+  h.controller.setMode('harmony');
+  await h.controller.play();
+  assert.deepEqual(starts, [{path:'/songs/backing/viva_la_vida.m4a', offset:0, volume:.18}]);
+  assert.equal(h.playback[0].speakerNotes.length, 0);
+  assert.deepEqual(Array.from(h.playback[0].schedule.commands, c => c.note), ['G4','A4']);
+  h.controller.setVolume(50);
+  assert.equal(levels.at(-1), .09);
+  h.controller.pause();
+  await h.controller.play();
+  assert.equal(starts.at(-1).offset, .7);
+  assert.equal(starts.at(-1).volume, .09);
+  h.controller.setTempo('slower');
+  h.controller.seek(.5);
+  await h.controller.play();
+  assert.equal(starts.at(-1).path, '/songs/backing/viva_la_vida_slower.m4a');
+  assert.equal(starts.at(-1).offset, .5);
+  h.controller.addToQueue('b');
+  h.playback.at(-1).callbacks.onComplete();
+  await waitFor(() => h.controller.getSnapshot().selectedSongId === 'b' && h.controller.getSnapshot().playback === 'playing');
+  assert.equal(starts.length, 3);
+  assert.equal(h.playback.at(-1).speakerNotes[0].note, 'G3');
+  h.controller.stop();
+  h.controller.setSpeakerBacking(false);
+  await h.controller.playSong('viva_la_vida');
+  assert.equal(starts.length, 3);
+  assert.ok(h.playback.at(-1).schedule.commands.some(c => c.note === 'G3'));
+  h.controller.dispose();
+});
+
+test('failed and cancelled instrumental loads never arm the rack or start late audio', async () => {
+  const h = harness({catalog:[entry('viva_la_vida')]});
+  const gate = deferred();
+  const activity = [];
+  h.ports.audio.prepareInstrumental = async () => {
+    activity.push('decode');
+    return gate.promise;
+  };
+  await h.controller.initialize();
+  h.controller.setRobot({connected:true, preparePlayback: async () => activity.push('arm'), disarm:async () => {}}, true);
+  h.controller.setSpeakerBacking(true);
+  const loading = h.controller.play();
+  await waitFor(() => activity.length === 1);
+  h.controller.stop();
+  gate.resolve(() => activity.push('audio'));
+  await loading;
+  assert.deepEqual(activity, ['decode']);
+  h.ports.audio.prepareInstrumental = async () => { throw new Error('Failed to load instrumental'); };
+  await h.controller.play();
+  assert.match(h.controller.getSnapshot().error, /load instrumental/);
+  assert.deepEqual(activity, ['decode']);
+  h.ports.audio.prepareInstrumental = async () => (_, level) => activity.push(level);
+  await h.controller.play();
+  assert.deepEqual(activity, ['decode', 'arm', 1]);
+  h.controller.dispose();
 });

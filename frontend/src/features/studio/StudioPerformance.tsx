@@ -3,6 +3,7 @@
 import { useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { SONG_LIBRARY_GROUPS, songLibraryGroup, songLibraryGroupLabel } from "@/lib/songLibraryGroups";
+import { VIVA_INSTRUMENTAL_ID } from "../../lib/speakerPart";
 import { DisplayCover, SpeakerBacking } from "./SongMedia";
 import { BrandMark, Icon, formatTime } from "./StudioShell";
 import { useStudio } from "./runtime/useStudio";
@@ -73,7 +74,7 @@ export function StudioPerformance() {
                 return <div className={`performance-song-row${current ? " is-selected" : ""}`} key={song.id}>
                   <span className="performance-song-number">{current && playing ? <span className="performance-equalizer" aria-label="Playing"><i /><i /><i /></span> : String(index + 1).padStart(2, "0")}</span>
                   <button className="performance-song-title" aria-label={`Select ${song.title}`} aria-pressed={current} onClick={() => void a.selectSong(song.id)}><strong>{song.title}</strong><small>{current ? playing ? "Playing" : "Selected" : songLibraryGroupLabel(song)}</small></button>
-                  <span className="performance-song-category">{songLibraryGroupLabel(song)}</span>
+                  <span className="performance-song-category">{song.id === VIVA_INSTRUMENTAL_ID ? "Instrumental demo" : songLibraryGroupLabel(song)}</span>
                   <div className="performance-song-actions">
                     <button className="studio-icon-button" aria-label={`Play ${song.title}`} title={`Play ${song.title}`} onClick={() => void a.playSong(song.id)}><Icon name="play" size={17} /></button>
                     <button className="studio-icon-button" aria-label={`Add ${song.title} to queue`} title="Add to queue" disabled={s.queue.length >= 200 || (robotMode && !s.schedule)} onClick={() => { a.addToQueue(song.id); setAnnouncement(`${song.title} added to queue.`); }}><Icon name="queueAdd" size={18} /></button>

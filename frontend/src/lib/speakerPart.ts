@@ -1,5 +1,13 @@
 import type { LoadedSong, SongNote } from "./songTypes";
 
+export const VIVA_INSTRUMENTAL_ID = "viva_la_vida";
+
+// Both mixes are rendered in the rack's key at the two Studio performance tempos.
+export function instrumentalPath(songId: string | null, tempo: "normal" | "slower"): string | null {
+  if (songId !== VIVA_INSTRUMENTAL_ID) return null;
+  return tempo === "slower" ? "/songs/backing/viva_la_vida_slower.m4a" : "/songs/backing/viva_la_vida.m4a";
+}
+
 export const isSpeakerNote = (note: SongNote) => note.role === "accompaniment" || note.role === "support";
 
 export function songTimeScale(song: LoadedSong, tempo: "normal" | "slower") {

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { VIVA_INSTRUMENTAL_ID } from "../../lib/speakerPart";
 import covers from "./albumCovers.json";
 import type { StudioSnapshot } from "./runtime/studioController";
 
@@ -93,9 +94,12 @@ function SongDisplay({ song, playing, onClose }: { song?: DisplaySong; playing: 
 
 export function SpeakerBacking({ state, change }: { state: StudioSnapshot; change(value: boolean): void }) {
   if (!state.hasSpeakerPart) return null;
+  const instrumental = state.selectedSongId === VIVA_INSTRUMENTAL_ID;
   const busy = state.playback === "playing" || state.playback === "starting";
   return <label className="speaker-backing">
     <input type="checkbox" checked={state.speakerBacking} disabled={busy} onChange={event => change(event.target.checked)} />
-    <span>Speaker accompaniment<small>{busy ? "Pause to change the arrangement." : "Angklung on melody · speaker on backing"}</small></span>
+    <span>{instrumental ? "Instrumental backing" : "Speaker accompaniment"}
+      <small>{busy ? "Pause to change the arrangement." : instrumental ? "Strings, bass and drums · angklung on lead" : "Angklung on melody · speaker on backing"}</small>
+    </span>
   </label>;
 }

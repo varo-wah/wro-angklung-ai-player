@@ -77,7 +77,7 @@
     "accompaniment_register": "lower_physical_g3_f4",
     "accompaniment_target_range": "G3-F4",
     "melody_octave_policy": "lower_middle_not_extreme_top",
-    "accompaniment_policy": "one_low_support_note_per_beat",
+    "accompaniment_policy": "beatwise_bass_with_bar_73_offbeat_inner_voice",
     "status": "draft_for_simulator_needs_simplification",
     "demo_safe": false
   },
@@ -87,9 +87,9 @@
     "unsupported_notes": [],
     "has_sharps_or_flats": false,
     "sharps_or_flats": [],
-    "note_count": 1300,
-    "melody_note_count": 792,
-    "accompaniment_note_count": 508,
+    "note_count": 1298,
+    "melody_note_count": 787,
+    "accompaniment_note_count": 511,
     "warning": "Dense simulator draft; review and simplify before real motor playback."
   },
   "notes": [
@@ -10633,17 +10633,18 @@
       "physical_rack_map": "G3-C6"
     },
     {
-      "note": "B4",
+      "note": "B3",
+      "playback_strength_multiplier": 0.9,
       "beat": 288.5,
       "duration_beats": 0.35,
       "velocity": 50,
-      "role": "melody",
-      "register": "upper_physical_g4_c6",
+      "role": "accompaniment",
+      "register": "lower_physical_g3_f4",
       "source_track": "Elec. Piano (Classic)",
       "original_midi_note": 67,
       "original_midi_note_name": "G4",
       "mapped_from_transposed_note": "B4",
-      "mapping": "transpose_plus_4_to_g4_c6_upper_physical",
+      "mapping": "transpose_plus_4_then_lower_physical_register_g3_f4",
       "physical_rack_map": "G3-C6"
     },
     {
@@ -10677,17 +10678,18 @@
       "physical_rack_map": "G3-C6"
     },
     {
-      "note": "B4",
+      "note": "B3",
+      "playback_strength_multiplier": 0.9,
       "beat": 289.5,
       "duration_beats": 0.35,
       "velocity": 50,
-      "role": "melody",
-      "register": "upper_physical_g4_c6",
+      "role": "accompaniment",
+      "register": "lower_physical_g3_f4",
       "source_track": "Elec. Piano (Classic)",
       "original_midi_note": 67,
       "original_midi_note_name": "G4",
       "mapped_from_transposed_note": "B4",
-      "mapping": "transpose_plus_4_to_g4_c6_upper_physical",
+      "mapping": "transpose_plus_4_then_lower_physical_register_g3_f4",
       "physical_rack_map": "G3-C6"
     },
     {
@@ -10721,17 +10723,18 @@
       "physical_rack_map": "G3-C6"
     },
     {
-      "note": "B4",
+      "note": "B3",
+      "playback_strength_multiplier": 0.9,
       "beat": 290.5,
       "duration_beats": 0.35,
       "velocity": 50,
-      "role": "melody",
-      "register": "upper_physical_g4_c6",
+      "role": "accompaniment",
+      "register": "lower_physical_g3_f4",
       "source_track": "Elec. Piano (Classic)",
       "original_midi_note": 67,
       "original_midi_note_name": "G4",
       "mapped_from_transposed_note": "B4",
-      "mapping": "transpose_plus_4_to_g4_c6_upper_physical",
+      "mapping": "transpose_plus_4_then_lower_physical_register_g3_f4",
       "physical_rack_map": "G3-C6"
     },
     {
@@ -10854,20 +10857,6 @@
       "physical_rack_map": "G3-C6"
     },
     {
-      "note": "G4",
-      "beat": 294.0,
-      "duration_beats": 0.35,
-      "velocity": 50,
-      "role": "melody",
-      "register": "upper_physical_g4_c6",
-      "source_track": "Elec. Piano (Classic)",
-      "original_midi_note": 51,
-      "original_midi_note_name": "D#3",
-      "mapped_from_transposed_note": "G3",
-      "mapping": "transpose_plus_4_to_g4_c6_upper_physical",
-      "physical_rack_map": "G3-C6"
-    },
-    {
       "note": "G5",
       "playback_strength_multiplier": 1.05,
       "beat": 294.5,
@@ -10895,20 +10884,6 @@
       "original_midi_note_name": "D#2",
       "mapped_from_transposed_note": "G2",
       "mapping": "transpose_plus_4_then_lower_physical_register_g3_f4",
-      "physical_rack_map": "G3-C6"
-    },
-    {
-      "note": "G4",
-      "beat": 295.0,
-      "duration_beats": 0.35,
-      "velocity": 50,
-      "role": "melody",
-      "register": "upper_physical_g4_c6",
-      "source_track": "Elec. Piano (Classic)",
-      "original_midi_note": 51,
-      "original_midi_note_name": "D#3",
-      "mapped_from_transposed_note": "G3",
-      "mapping": "transpose_plus_4_to_g4_c6_upper_physical",
       "physical_rack_map": "G3-C6"
     },
     {

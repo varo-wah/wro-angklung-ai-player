@@ -53,3 +53,47 @@ test('preview mute immediately cuts voices, blocks new audio, and unmutes future
   audio.playNote('E5', 1, .8);
   assert.equal(oscillators.length, 2);
 });
+
+test('decoded instrumental retries errors, reuses one tempo and stops the correct source on seek or mute', async () => {
+  const sources = [], gains = [], requests = [];
+  class Context {
+    currentTime = 42;
+    destination = {};
+    async decodeAudioData() { return {duration:280}; }
+    createBufferSource() {
+      const source = {connect(){}, disconnect(){}, start(...args){this.started = args;}, stop(){this.stopped = true;}};
+      sources.push(source);
+      return source;
+    }
+    createGain() {
+      const gain = {gain:{value:0}, connect(){}, disconnect(){}};
+      gains.push(gain);
+      return gain;
+    }
+  }
+  const fetch = async path => {
+    requests.push(path);
+    return {ok:requests.length > 1, arrayBuffer:async () => new ArrayBuffer(1)};
+  };
+  const {AudioEngine} = load('src/lib/audioEngine.ts', {window:{AudioContext:Context}, fetch});
+  const audio = new AudioEngine();
+  await assert.rejects(audio.prepareInstrumental('normal.m4a'), /could not load/);
+  const play = await audio.prepareInstrumental('normal.m4a');
+  play(158, .18);
+  assert.deepEqual(sources[0].started, [42,158]);
+  assert.equal(gains[0].gain.value, .18);
+  audio.setInstrumentalLevel(.09);
+  assert.equal(gains[0].gain.value, .09);
+  const resume = await audio.prepareInstrumental('normal.m4a');
+  assert.equal(requests.length, 2);
+  audio.stopAll();
+  resume(160, .09);
+  sources[0].onended();
+  assert.equal(sources[0].stopped, true);
+  audio.setMuted(true);
+  assert.equal(sources[1].stopped, true);
+  play(162, .09);
+  assert.equal(sources.length, 2);
+  await audio.prepareInstrumental('slower.m4a');
+  assert.deepEqual(requests, ['normal.m4a', 'normal.m4a', 'slower.m4a']);
+});

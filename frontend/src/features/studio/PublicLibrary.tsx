@@ -5,6 +5,7 @@ import { SONG_LIBRARY_GROUPS, songLibraryGroup, songLibraryGroupLabel } from "..
 import { createBrowserPorts } from "./runtime/browserAdapters";
 import { StudioController } from "./runtime/studioController";
 import { AlbumCover, DisplayCover, SpeakerBacking } from "./SongMedia";
+import { VIVA_INSTRUMENTAL_ID } from "../../lib/speakerPart";
 import { BambooArtwork } from "./BambooArtwork";
 
 const player = new StudioController(createBrowserPorts());
@@ -15,7 +16,8 @@ function PublicLibrary() {
   const [query, setQuery] = useState("");
   const [group, setGroup] = useState("");
   useEffect(() => {
-    void player.initialize();
+    const demo = new URLSearchParams(location.search).get("demo") === "viva-la-vida";
+    void player.initialize(demo ? VIVA_INSTRUMENTAL_ID : undefined);
     window.addEventListener("pagehide", player.stop);
     return () => window.removeEventListener("pagehide", player.stop);
   }, []);
@@ -54,7 +56,7 @@ function PublicLibrary() {
         const pause = current && playing;
         return <li key={song.id}><button className="song" data-selected={current} aria-label={(pause ? "Pause " : "Play ") + song.title}
           onClick={() => current && canPlay ? listen() : void player.playSong(song.id)}>
-          <span className="disc" aria-hidden="true"><AlbumCover id={song.id}>{pause ? "Ⅱ" : "▶"}</AlbumCover></span><span><strong>{song.title}</strong><small>{songLibraryGroupLabel(song)}</small></span>
+          <span className="disc" aria-hidden="true"><AlbumCover id={song.id}>{pause ? "Ⅱ" : "▶"}</AlbumCover></span><span><strong>{song.title}</strong><small>{song.id === VIVA_INSTRUMENTAL_ID ? "Instrumental demo available" : songLibraryGroupLabel(song)}</small></span>
         </button></li>;
       })}</ul>
     </section>
