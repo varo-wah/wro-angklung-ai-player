@@ -645,7 +645,7 @@ export class StudioController {
     try {
       const { tempo, mode } = this.snapshot.preferences;
       this.speakerNotes = this.snapshot.speakerBacking ? buildSpeakerPart(song, tempo) : [];
-      const schedule = buildScheduleFromBuiltInSong(song, { strength: 0.6, tempo, mode: this.speakerNotes.length ? "melody" : mode });
+      const schedule = buildScheduleFromBuiltInSong(song, { strength: 0.6, tempo, mode, speakerBacking: this.speakerNotes.length > 0 });
       for (const note of this.speakerNotes) {
         schedule.timing.total_duration_seconds = Math.max(schedule.timing.total_duration_seconds, note.start + note.duration);
       }

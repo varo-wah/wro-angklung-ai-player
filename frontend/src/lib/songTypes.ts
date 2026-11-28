@@ -25,6 +25,8 @@ export type SongCatalogEntry = {
 };
 
 export type ArrangementNote = {
+  /** Alternate rack pitch when a speaker takes the accompaniment. */
+  speaker_melody_note?: string;
   /** Original MIDI hold, when recorded by a curated importer. */
   source_duration?: number;
   note: string;
@@ -80,6 +82,8 @@ export type AngklungArrangement = {
 };
 
 export type SongNote = {
+  /** Alternate rack pitch when a speaker takes the accompaniment. */
+  speaker_melody_note?: string;
   note: string;
   start: number;
   duration: number;

@@ -584,6 +584,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G4",
       "playback_strength_multiplier": 1.05,
       "start": 6,
       "duration": 0.4481,
@@ -635,6 +636,7 @@
     },
     {
       "note": "F5",
+      "speaker_melody_note": "F4",
       "playback_strength_multiplier": 1.05,
       "start": 6.9231,
       "duration": 0.75,
@@ -652,6 +654,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 10.6154,
       "duration": 0.2173,
@@ -669,6 +672,7 @@
     },
     {
       "note": "E5",
+      "speaker_melody_note": "E4",
       "playback_strength_multiplier": 1.05,
       "start": 10.8461,
       "duration": 0.2173,
@@ -854,6 +858,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G4",
       "playback_strength_multiplier": 1.05,
       "start": 13.3846,
       "duration": 0.4481,
@@ -905,6 +910,7 @@
     },
     {
       "note": "F5",
+      "speaker_melody_note": "F4",
       "playback_strength_multiplier": 1.05,
       "start": 14.3077,
       "duration": 0.75,
@@ -922,6 +928,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 18,
       "duration": 0.2173,
@@ -939,6 +946,7 @@
     },
     {
       "note": "E5",
+      "speaker_melody_note": "E4",
       "playback_strength_multiplier": 1.05,
       "start": 18.2308,
       "duration": 0.2173,
@@ -1057,6 +1065,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 19.6154,
       "duration": 0.2173,
@@ -1124,6 +1133,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 20.5384,
       "duration": 0.2173,
@@ -1158,6 +1168,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G4",
       "playback_strength_multiplier": 1.05,
       "start": 20.7692,
       "duration": 0.2173,
@@ -1209,6 +1220,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 21.4615,
       "duration": 0.2173,
@@ -1243,6 +1255,7 @@
     },
     {
       "note": "F5",
+      "speaker_melody_note": "F4",
       "playback_strength_multiplier": 1.05,
       "start": 21.6923,
       "duration": 0.2173,
@@ -1260,6 +1273,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 21.9231,
       "duration": 0.1596,
@@ -1277,6 +1291,7 @@
     },
     {
       "note": "D5",
+      "speaker_melody_note": "D4",
       "playback_strength_multiplier": 1.05,
       "start": 22.0961,
       "duration": 0.0519,
@@ -1311,6 +1326,7 @@
     },
     {
       "note": "E5",
+      "speaker_melody_note": "E4",
       "playback_strength_multiplier": 1.05,
       "start": 22.1538,
       "duration": 0.4481,
@@ -1345,6 +1361,7 @@
     },
     {
       "note": "F5",
+      "speaker_melody_note": "F4",
       "playback_strength_multiplier": 1.05,
       "start": 22.6154,
       "duration": 0.4481,
@@ -1379,6 +1396,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G4",
       "playback_strength_multiplier": 1.05,
       "start": 23.0769,
       "duration": 0.4481,
@@ -1396,6 +1414,7 @@
     },
     {
       "note": "E5",
+      "speaker_melody_note": "E4",
       "playback_strength_multiplier": 1.05,
       "start": 23.5384,
       "duration": 0.4481,
@@ -1430,6 +1449,7 @@
     },
     {
       "note": "D5",
+      "speaker_melody_note": "D4",
       "playback_strength_multiplier": 1.05,
       "start": 24,
       "duration": 0.75,
@@ -1481,6 +1501,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 25.3846,
       "duration": 0.2173,
@@ -1498,6 +1519,7 @@
     },
     {
       "note": "B4",
+      "speaker_melody_note": "B3",
       "start": 25.6154,
       "duration": 0.2173,
       "velocity": 64,
@@ -1531,6 +1553,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 25.8461,
       "duration": 0.75,
@@ -1582,6 +1605,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G3",
       "playback_strength_multiplier": 1.05,
       "start": 27,
       "duration": 0.2173,
@@ -1599,6 +1623,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 27.2307,
       "duration": 0.2173,
@@ -1616,6 +1641,7 @@
     },
     {
       "note": "D5",
+      "speaker_melody_note": "D4",
       "playback_strength_multiplier": 1.05,
       "start": 27.4615,
       "duration": 0.2173,
@@ -1650,6 +1676,7 @@
     },
     {
       "note": "E5",
+      "speaker_melody_note": "E4",
       "playback_strength_multiplier": 1.05,
       "start": 27.6923,
       "duration": 0.75,
@@ -1701,6 +1728,7 @@
     },
     {
       "note": "E5",
+      "speaker_melody_note": "E4",
       "playback_strength_multiplier": 1.05,
       "start": 29.0769,
       "duration": 0.2173,
@@ -1718,6 +1746,7 @@
     },
     {
       "note": "F5",
+      "speaker_melody_note": "F4",
       "playback_strength_multiplier": 1.05,
       "start": 29.3077,
       "duration": 0.2173,
@@ -1752,6 +1781,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G4",
       "playback_strength_multiplier": 1.05,
       "start": 29.5384,
       "duration": 0.75,
@@ -1803,6 +1833,7 @@
     },
     {
       "note": "F5",
+      "speaker_melody_note": "F4",
       "playback_strength_multiplier": 1.05,
       "start": 30.923,
       "duration": 0.2173,
@@ -1820,6 +1851,7 @@
     },
     {
       "note": "E5",
+      "speaker_melody_note": "E4",
       "playback_strength_multiplier": 1.05,
       "start": 31.1538,
       "duration": 0.2173,
@@ -1854,6 +1886,7 @@
     },
     {
       "note": "D5",
+      "speaker_melody_note": "D4",
       "playback_strength_multiplier": 1.05,
       "start": 31.3846,
       "duration": 0.75,
@@ -1905,6 +1938,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 33,
       "duration": 0.1019,
@@ -1922,6 +1956,7 @@
     },
     {
       "note": "E5",
+      "speaker_melody_note": "E4",
       "playback_strength_multiplier": 1.05,
       "start": 33.1154,
       "duration": 0.1019,
@@ -2040,6 +2075,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 34.3846,
       "duration": 0.2173,
@@ -2107,6 +2143,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 35.3077,
       "duration": 0.2173,
@@ -2141,6 +2178,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G4",
       "playback_strength_multiplier": 1.05,
       "start": 35.5384,
       "duration": 0.2173,
@@ -2192,6 +2230,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 36.2307,
       "duration": 0.2173,
@@ -2226,6 +2265,7 @@
     },
     {
       "note": "F5",
+      "speaker_melody_note": "F4",
       "playback_strength_multiplier": 1.05,
       "start": 36.4615,
       "duration": 0.2173,
@@ -2243,6 +2283,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 36.6923,
       "duration": 0.1019,
@@ -2260,6 +2301,7 @@
     },
     {
       "note": "D5",
+      "speaker_melody_note": "D4",
       "playback_strength_multiplier": 1.05,
       "start": 36.8077,
       "duration": 0.1019,
@@ -2294,6 +2336,7 @@
     },
     {
       "note": "E5",
+      "speaker_melody_note": "E4",
       "playback_strength_multiplier": 1.05,
       "start": 36.923,
       "duration": 0.4481,
@@ -2328,6 +2371,7 @@
     },
     {
       "note": "F5",
+      "speaker_melody_note": "F4",
       "playback_strength_multiplier": 1.05,
       "start": 37.3846,
       "duration": 0.4481,
@@ -2362,6 +2406,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G4",
       "playback_strength_multiplier": 1.05,
       "start": 37.8461,
       "duration": 0.4481,
@@ -2464,6 +2509,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G4",
       "playback_strength_multiplier": 1.05,
       "start": 39.2307,
       "duration": 0.4596,
@@ -2650,6 +2696,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 42,
       "duration": 0.2173,
@@ -2667,6 +2714,7 @@
     },
     {
       "note": "D5",
+      "speaker_melody_note": "D4",
       "playback_strength_multiplier": 1.05,
       "start": 42.2307,
       "duration": 0.2173,
@@ -2701,6 +2749,7 @@
     },
     {
       "note": "E5",
+      "speaker_melody_note": "E4",
       "playback_strength_multiplier": 1.05,
       "start": 42.4615,
       "duration": 0.4481,
@@ -2735,6 +2784,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G3",
       "playback_strength_multiplier": 1.05,
       "start": 42.923,
       "duration": 0.4481,
@@ -2769,6 +2819,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 43.3846,
       "duration": 0.4481,
@@ -2786,6 +2837,7 @@
     },
     {
       "note": "E5",
+      "speaker_melody_note": "E4",
       "playback_strength_multiplier": 1.05,
       "start": 43.8461,
       "duration": 0.2173,
@@ -2803,6 +2855,7 @@
     },
     {
       "note": "F5",
+      "speaker_melody_note": "F4",
       "playback_strength_multiplier": 1.05,
       "start": 44.0769,
       "duration": 0.2173,
@@ -2837,6 +2890,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G4",
       "playback_strength_multiplier": 1.05,
       "start": 44.3076,
       "duration": 0.4481,
@@ -2871,6 +2925,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G3",
       "playback_strength_multiplier": 1.05,
       "start": 44.7692,
       "duration": 0.4481,
@@ -2905,6 +2960,7 @@
     },
     {
       "note": "E5",
+      "speaker_melody_note": "E4",
       "playback_strength_multiplier": 1.05,
       "start": 45.2307,
       "duration": 0.4481,
@@ -2922,6 +2978,7 @@
     },
     {
       "note": "F5",
+      "speaker_melody_note": "F4",
       "playback_strength_multiplier": 1.05,
       "start": 45.6923,
       "duration": 0.2173,
@@ -2939,6 +2996,7 @@
     },
     {
       "note": "E5",
+      "speaker_melody_note": "E4",
       "playback_strength_multiplier": 1.05,
       "start": 45.923,
       "duration": 0.2173,
@@ -2973,6 +3031,7 @@
     },
     {
       "note": "D5",
+      "speaker_melody_note": "D4",
       "playback_strength_multiplier": 1.05,
       "start": 46.1538,
       "duration": 0.75,
@@ -3125,6 +3184,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 48.2307,
       "duration": 0.2173,
@@ -3159,6 +3219,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G4",
       "playback_strength_multiplier": 1.05,
       "start": 48.4615,
       "duration": 0.2173,
@@ -3176,6 +3237,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 48.6923,
       "duration": 0.2173,
@@ -3328,6 +3390,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 50.0769,
       "duration": 0.2173,
@@ -3362,6 +3425,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G4",
       "playback_strength_multiplier": 1.05,
       "start": 50.3076,
       "duration": 0.2173,
@@ -3379,6 +3443,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 50.5384,
       "duration": 0.2173,
@@ -3751,6 +3816,7 @@
     },
     {
       "note": "D5",
+      "speaker_melody_note": "D4",
       "playback_strength_multiplier": 1.05,
       "start": 53.9999,
       "duration": 0.4481,
@@ -3903,6 +3969,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 55.6153,
       "duration": 0.2173,
@@ -3937,6 +4004,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G4",
       "playback_strength_multiplier": 1.05,
       "start": 55.8461,
       "duration": 0.2173,
@@ -3954,6 +4022,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 56.0769,
       "duration": 0.2173,
@@ -4106,6 +4175,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 57.4615,
       "duration": 0.2173,
@@ -4140,6 +4210,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G4",
       "playback_strength_multiplier": 1.05,
       "start": 57.6923,
       "duration": 0.2173,
@@ -4157,6 +4228,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 57.923,
       "duration": 0.2173,
@@ -4529,6 +4601,7 @@
     },
     {
       "note": "D5",
+      "speaker_melody_note": "D4",
       "playback_strength_multiplier": 1.05,
       "start": 61.3846,
       "duration": 0.4481,
@@ -4698,6 +4771,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 62.9999,
       "duration": 0.2173,
@@ -4732,6 +4806,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G4",
       "playback_strength_multiplier": 1.05,
       "start": 63.2307,
       "duration": 0.2173,
@@ -4749,6 +4824,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 63.4615,
       "duration": 0.2173,
@@ -4918,6 +4994,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 64.8461,
       "duration": 0.2173,
@@ -4952,6 +5029,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G4",
       "playback_strength_multiplier": 1.05,
       "start": 65.0769,
       "duration": 0.2173,
@@ -4969,6 +5047,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 65.3076,
       "duration": 0.2173,
@@ -5358,6 +5437,7 @@
     },
     {
       "note": "D5",
+      "speaker_melody_note": "D4",
       "playback_strength_multiplier": 1.05,
       "start": 68.7692,
       "duration": 0.4481,
@@ -5527,6 +5607,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 70.3845,
       "duration": 0.2173,
@@ -5561,6 +5642,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G4",
       "playback_strength_multiplier": 1.05,
       "start": 70.6153,
       "duration": 0.2173,
@@ -5578,6 +5660,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 70.8461,
       "duration": 0.2173,
@@ -5747,6 +5830,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 72.2307,
       "duration": 0.2173,
@@ -5781,6 +5865,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G4",
       "playback_strength_multiplier": 1.05,
       "start": 72.4615,
       "duration": 0.2173,
@@ -5798,6 +5883,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 72.6922,
       "duration": 0.2173,
@@ -6170,6 +6256,7 @@
     },
     {
       "note": "D5",
+      "speaker_melody_note": "D4",
       "playback_strength_multiplier": 1.05,
       "start": 76.6595,
       "duration": 0.75,
@@ -6204,6 +6291,7 @@
     },
     {
       "note": "B4",
+      "speaker_melody_note": "B3",
       "start": 78.0028,
       "duration": 0.75,
       "velocity": 64,
@@ -6220,6 +6308,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G3",
       "playback_strength_multiplier": 1.05,
       "start": 79.5028,
       "duration": 0.75,
@@ -6237,6 +6326,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 82.0136,
       "duration": 0.256,
@@ -6254,6 +6344,7 @@
     },
     {
       "note": "E5",
+      "speaker_melody_note": "E4",
       "playback_strength_multiplier": 1.05,
       "start": 82.2831,
       "duration": 0.2194,
@@ -6372,6 +6463,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 83.688,
       "duration": 0.2207,
@@ -6439,6 +6531,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 84.6255,
       "duration": 0.2207,
@@ -6473,6 +6566,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G4",
       "playback_strength_multiplier": 1.05,
       "start": 84.8599,
       "duration": 0.2207,
@@ -6524,6 +6618,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 85.563,
       "duration": 0.2207,
@@ -6558,6 +6653,7 @@
     },
     {
       "note": "F5",
+      "speaker_melody_note": "F4",
       "playback_strength_multiplier": 1.05,
       "start": 85.7974,
       "duration": 0.2207,
@@ -6575,6 +6671,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 86.0318,
       "duration": 0.2207,
@@ -6609,6 +6706,7 @@
     },
     {
       "note": "D5",
+      "speaker_melody_note": "D4",
       "playback_strength_multiplier": 1.05,
       "start": 86.2662,
       "duration": 0.0527,
@@ -6626,6 +6724,7 @@
     },
     {
       "note": "E5",
+      "speaker_melody_note": "E4",
       "playback_strength_multiplier": 1.05,
       "start": 86.3247,
       "duration": 0.2793,
@@ -6660,6 +6759,7 @@
     },
     {
       "note": "F5",
+      "speaker_melody_note": "F4",
       "playback_strength_multiplier": 1.05,
       "start": 86.7349,
       "duration": 0.4551,
@@ -6694,6 +6794,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G4",
       "playback_strength_multiplier": 1.05,
       "start": 87.2037,
       "duration": 0.4551,
@@ -6728,6 +6829,7 @@
     },
     {
       "note": "E5",
+      "speaker_melody_note": "E4",
       "playback_strength_multiplier": 1.05,
       "start": 87.6724,
       "duration": 0.4551,
@@ -6762,6 +6864,7 @@
     },
     {
       "note": "D5",
+      "speaker_melody_note": "D4",
       "playback_strength_multiplier": 1.05,
       "start": 88.1412,
       "duration": 0.75,
@@ -6813,6 +6916,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 89.5474,
       "duration": 0.2207,
@@ -6830,6 +6934,7 @@
     },
     {
       "note": "B4",
+      "speaker_melody_note": "B3",
       "start": 89.7818,
       "duration": 0.2207,
       "velocity": 64,
@@ -6863,6 +6968,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 90.0162,
       "duration": 0.75,
@@ -6897,6 +7003,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G3",
       "playback_strength_multiplier": 1.05,
       "start": 91.188,
       "duration": 0.2207,
@@ -6914,6 +7021,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 91.4224,
       "duration": 0.2207,
@@ -6931,6 +7039,7 @@
     },
     {
       "note": "D5",
+      "speaker_melody_note": "D4",
       "playback_strength_multiplier": 1.05,
       "start": 91.6568,
       "duration": 0.2207,
@@ -6965,6 +7074,7 @@
     },
     {
       "note": "E5",
+      "speaker_melody_note": "E4",
       "playback_strength_multiplier": 1.05,
       "start": 91.8912,
       "duration": 0.2207,
@@ -6982,6 +7092,7 @@
     },
     {
       "note": "F5",
+      "speaker_melody_note": "F4",
       "playback_strength_multiplier": 1.05,
       "start": 92.1255,
       "duration": 0.2207,
@@ -7016,6 +7127,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 92.3599,
       "duration": 0.2207,
@@ -7033,6 +7145,7 @@
     },
     {
       "note": "D5",
+      "speaker_melody_note": "D4",
       "playback_strength_multiplier": 1.05,
       "start": 92.5943,
       "duration": 0.2207,
@@ -7067,6 +7180,7 @@
     },
     {
       "note": "E5",
+      "speaker_melody_note": "E4",
       "playback_strength_multiplier": 1.05,
       "start": 92.8287,
       "duration": 0.2207,
@@ -7084,6 +7198,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G3",
       "playback_strength_multiplier": 1.05,
       "start": 93.063,
       "duration": 0.2207,
@@ -7101,6 +7216,7 @@
     },
     {
       "note": "E5",
+      "speaker_melody_note": "E4",
       "playback_strength_multiplier": 1.05,
       "start": 93.2974,
       "duration": 0.2207,
@@ -7118,6 +7234,7 @@
     },
     {
       "note": "F5",
+      "speaker_melody_note": "F4",
       "playback_strength_multiplier": 1.05,
       "start": 93.5318,
       "duration": 0.2207,
@@ -7152,6 +7269,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G4",
       "playback_strength_multiplier": 1.05,
       "start": 93.7662,
       "duration": 0.2207,
@@ -7169,6 +7287,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G3",
       "playback_strength_multiplier": 1.05,
       "start": 94.0005,
       "duration": 0.2207,
@@ -7203,6 +7322,7 @@
     },
     {
       "note": "E5",
+      "speaker_melody_note": "E4",
       "playback_strength_multiplier": 1.05,
       "start": 94.2349,
       "duration": 0.2207,
@@ -7220,6 +7340,7 @@
     },
     {
       "note": "F5",
+      "speaker_melody_note": "F4",
       "playback_strength_multiplier": 1.05,
       "start": 94.4693,
       "duration": 0.2207,
@@ -7254,6 +7375,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G4",
       "playback_strength_multiplier": 1.05,
       "start": 94.7037,
       "duration": 0.2207,
@@ -7271,6 +7393,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G3",
       "playback_strength_multiplier": 1.05,
       "start": 94.938,
       "duration": 0.2207,
@@ -7305,6 +7428,7 @@
     },
     {
       "note": "F5",
+      "speaker_melody_note": "F4",
       "playback_strength_multiplier": 1.05,
       "start": 95.1724,
       "duration": 0.2207,
@@ -7322,6 +7446,7 @@
     },
     {
       "note": "E5",
+      "speaker_melody_note": "E4",
       "playback_strength_multiplier": 1.05,
       "start": 95.4068,
       "duration": 0.2207,
@@ -7356,6 +7481,7 @@
     },
     {
       "note": "D5",
+      "speaker_melody_note": "D4",
       "playback_strength_multiplier": 1.05,
       "start": 95.6412,
       "duration": 0.2207,
@@ -7373,6 +7499,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G3",
       "playback_strength_multiplier": 1.05,
       "start": 95.8755,
       "duration": 0.2207,
@@ -7407,6 +7534,7 @@
     },
     {
       "note": "F5",
+      "speaker_melody_note": "F4",
       "playback_strength_multiplier": 1.05,
       "start": 96.1099,
       "duration": 0.2207,
@@ -7424,6 +7552,7 @@
     },
     {
       "note": "E5",
+      "speaker_melody_note": "E4",
       "playback_strength_multiplier": 1.05,
       "start": 96.3443,
       "duration": 0.2207,
@@ -7458,6 +7587,7 @@
     },
     {
       "note": "D5",
+      "speaker_melody_note": "D4",
       "playback_strength_multiplier": 1.05,
       "start": 96.5787,
       "duration": 0.4551,
@@ -7475,6 +7605,7 @@
     },
     {
       "note": "B4",
+      "speaker_melody_note": "B3",
       "start": 97.0474,
       "duration": 0.4551,
       "velocity": 64,
@@ -7508,6 +7639,7 @@
     },
     {
       "note": "E5",
+      "speaker_melody_note": "E4",
       "playback_strength_multiplier": 1.05,
       "start": 97.5162,
       "duration": 0.0527,
@@ -7609,6 +7741,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 98.688,
       "duration": 0.2207,
@@ -7693,6 +7826,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 99.6255,
       "duration": 0.2207,
@@ -7727,6 +7861,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G4",
       "playback_strength_multiplier": 1.05,
       "start": 99.8599,
       "duration": 0.2207,
@@ -7778,6 +7913,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 100.563,
       "duration": 0.2207,
@@ -7812,6 +7948,7 @@
     },
     {
       "note": "F5",
+      "speaker_melody_note": "F4",
       "playback_strength_multiplier": 1.05,
       "start": 100.7974,
       "duration": 0.2207,
@@ -7829,6 +7966,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 101.0318,
       "duration": 0.2207,
@@ -7863,6 +8001,7 @@
     },
     {
       "note": "D5",
+      "speaker_melody_note": "D4",
       "playback_strength_multiplier": 1.05,
       "start": 101.2662,
       "duration": 0.0527,
@@ -7880,6 +8019,7 @@
     },
     {
       "note": "E5",
+      "speaker_melody_note": "E4",
       "playback_strength_multiplier": 1.05,
       "start": 101.3247,
       "duration": 0.2793,
@@ -7914,6 +8054,7 @@
     },
     {
       "note": "F5",
+      "speaker_melody_note": "F4",
       "playback_strength_multiplier": 1.05,
       "start": 101.7349,
       "duration": 0.4551,
@@ -7948,6 +8089,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G4",
       "playback_strength_multiplier": 1.05,
       "start": 102.2037,
       "duration": 0.4551,
@@ -8050,6 +8192,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G4",
       "playback_strength_multiplier": 1.05,
       "start": 103.6099,
       "duration": 0.2207,
@@ -8253,6 +8396,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 106.4224,
       "duration": 0.2207,
@@ -8270,6 +8414,7 @@
     },
     {
       "note": "D5",
+      "speaker_melody_note": "D4",
       "playback_strength_multiplier": 1.05,
       "start": 106.6568,
       "duration": 0.2207,
@@ -8304,6 +8449,7 @@
     },
     {
       "note": "E5",
+      "speaker_melody_note": "E4",
       "playback_strength_multiplier": 1.05,
       "start": 106.8912,
       "duration": 0.2207,
@@ -8321,6 +8467,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G3",
       "playback_strength_multiplier": 1.05,
       "start": 107.1255,
       "duration": 0.2207,
@@ -8355,6 +8502,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 107.3599,
       "duration": 0.2207,
@@ -8372,6 +8520,7 @@
     },
     {
       "note": "D5",
+      "speaker_melody_note": "D4",
       "playback_strength_multiplier": 1.05,
       "start": 107.5943,
       "duration": 0.2207,
@@ -8406,6 +8555,7 @@
     },
     {
       "note": "E5",
+      "speaker_melody_note": "E4",
       "playback_strength_multiplier": 1.05,
       "start": 107.8287,
       "duration": 0.2207,
@@ -8423,6 +8573,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G3",
       "playback_strength_multiplier": 1.05,
       "start": 108.063,
       "duration": 0.2207,
@@ -8457,6 +8608,7 @@
     },
     {
       "note": "E5",
+      "speaker_melody_note": "E4",
       "playback_strength_multiplier": 1.05,
       "start": 108.2974,
       "duration": 0.2207,
@@ -8474,6 +8626,7 @@
     },
     {
       "note": "F5",
+      "speaker_melody_note": "F4",
       "playback_strength_multiplier": 1.05,
       "start": 108.5318,
       "duration": 0.2207,
@@ -8508,6 +8661,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G4",
       "playback_strength_multiplier": 1.05,
       "start": 108.7662,
       "duration": 0.2207,
@@ -8525,6 +8679,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G3",
       "playback_strength_multiplier": 1.05,
       "start": 109.0005,
       "duration": 0.2207,
@@ -8559,6 +8714,7 @@
     },
     {
       "note": "E5",
+      "speaker_melody_note": "E4",
       "playback_strength_multiplier": 1.05,
       "start": 109.2349,
       "duration": 0.2207,
@@ -8576,6 +8732,7 @@
     },
     {
       "note": "F5",
+      "speaker_melody_note": "F4",
       "playback_strength_multiplier": 1.05,
       "start": 109.4693,
       "duration": 0.2207,
@@ -8610,6 +8767,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G4",
       "playback_strength_multiplier": 1.05,
       "start": 109.7037,
       "duration": 0.2207,
@@ -8627,6 +8785,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G3",
       "playback_strength_multiplier": 1.05,
       "start": 109.938,
       "duration": 0.2207,
@@ -8661,6 +8820,7 @@
     },
     {
       "note": "F5",
+      "speaker_melody_note": "F4",
       "playback_strength_multiplier": 1.05,
       "start": 110.1724,
       "duration": 0.2207,
@@ -8678,6 +8838,7 @@
     },
     {
       "note": "E5",
+      "speaker_melody_note": "E4",
       "playback_strength_multiplier": 1.05,
       "start": 110.4068,
       "duration": 0.2207,
@@ -8712,6 +8873,7 @@
     },
     {
       "note": "D5",
+      "speaker_melody_note": "D4",
       "playback_strength_multiplier": 1.05,
       "start": 110.6412,
       "duration": 0.2207,
@@ -8729,6 +8891,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G3",
       "playback_strength_multiplier": 1.05,
       "start": 110.8755,
       "duration": 0.2207,
@@ -8763,6 +8926,7 @@
     },
     {
       "note": "B4",
+      "speaker_melody_note": "B3",
       "start": 111.1099,
       "duration": 0.2207,
       "velocity": 64,
@@ -8779,6 +8943,7 @@
     },
     {
       "note": "D5",
+      "speaker_melody_note": "D4",
       "playback_strength_multiplier": 1.05,
       "start": 111.3443,
       "duration": 0.2207,
@@ -8931,6 +9096,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 112.7505,
       "duration": 0.2207,
@@ -8965,6 +9131,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G4",
       "playback_strength_multiplier": 1.05,
       "start": 112.9849,
       "duration": 0.2207,
@@ -8982,6 +9149,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 113.2193,
       "duration": 0.2207,
@@ -9151,6 +9319,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 114.6255,
       "duration": 0.2207,
@@ -9185,6 +9354,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G4",
       "playback_strength_multiplier": 1.05,
       "start": 114.8599,
       "duration": 0.2207,
@@ -9202,6 +9372,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 115.0943,
       "duration": 0.2207,
@@ -9608,6 +9779,7 @@
     },
     {
       "note": "D5",
+      "speaker_melody_note": "D4",
       "playback_strength_multiplier": 1.05,
       "start": 118.3755,
       "duration": 0.2207,
@@ -9642,6 +9814,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G4",
       "playback_strength_multiplier": 1.05,
       "start": 118.6099,
       "duration": 0.2207,
@@ -9659,6 +9832,7 @@
     },
     {
       "note": "D5",
+      "speaker_melody_note": "D4",
       "playback_strength_multiplier": 1.05,
       "start": 118.8443,
       "duration": 0.2207,
@@ -9828,6 +10002,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 120.2505,
       "duration": 0.2207,
@@ -9862,6 +10037,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G4",
       "playback_strength_multiplier": 1.05,
       "start": 120.4849,
       "duration": 0.2207,
@@ -9879,6 +10055,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 120.7193,
       "duration": 0.2207,
@@ -10048,6 +10225,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 122.1255,
       "duration": 0.2207,
@@ -10082,6 +10260,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G4",
       "playback_strength_multiplier": 1.05,
       "start": 122.3599,
       "duration": 0.2207,
@@ -10099,6 +10278,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 122.5943,
       "duration": 0.2207,
@@ -10505,6 +10685,7 @@
     },
     {
       "note": "D5",
+      "speaker_melody_note": "D4",
       "playback_strength_multiplier": 1.05,
       "start": 125.8755,
       "duration": 0.2207,
@@ -10539,6 +10720,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G4",
       "playback_strength_multiplier": 1.05,
       "start": 126.1099,
       "duration": 0.2207,
@@ -10556,6 +10738,7 @@
     },
     {
       "note": "D5",
+      "speaker_melody_note": "D4",
       "playback_strength_multiplier": 1.05,
       "start": 126.3443,
       "duration": 0.2207,
@@ -10725,6 +10908,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 127.7505,
       "duration": 0.2207,
@@ -10759,6 +10943,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G4",
       "playback_strength_multiplier": 1.05,
       "start": 127.9849,
       "duration": 0.2207,
@@ -10776,6 +10961,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 128.2193,
       "duration": 0.2207,
@@ -10928,6 +11114,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 129.6255,
       "duration": 0.2207,
@@ -10962,6 +11149,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G4",
       "playback_strength_multiplier": 1.05,
       "start": 129.8599,
       "duration": 0.2207,
@@ -10979,6 +11167,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 130.0943,
       "duration": 0.2207,
@@ -11368,6 +11557,7 @@
     },
     {
       "note": "D5",
+      "speaker_melody_note": "D4",
       "playback_strength_multiplier": 1.05,
       "start": 133.6099,
       "duration": 0.4551,
@@ -11537,6 +11727,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 135.2505,
       "duration": 0.2207,
@@ -11571,6 +11762,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G4",
       "playback_strength_multiplier": 1.05,
       "start": 135.4849,
       "duration": 0.2207,
@@ -11588,6 +11780,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 135.7193,
       "duration": 0.2207,
@@ -11757,6 +11950,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 137.1255,
       "duration": 0.2207,
@@ -11791,6 +11985,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G4",
       "playback_strength_multiplier": 1.05,
       "start": 137.3599,
       "duration": 0.2207,
@@ -11808,6 +12003,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 137.5943,
       "duration": 0.2207,
@@ -12197,6 +12393,7 @@
     },
     {
       "note": "D5",
+      "speaker_melody_note": "D4",
       "playback_strength_multiplier": 1.05,
       "start": 141.1099,
       "duration": 0.4551,
@@ -12231,6 +12428,7 @@
     },
     {
       "note": "B4",
+      "speaker_melody_note": "B3",
       "start": 141.5787,
       "duration": 0.4551,
       "velocity": 64,
@@ -12247,6 +12445,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G3",
       "playback_strength_multiplier": 1.05,
       "start": 142.0474,
       "duration": 0.2207,
@@ -12264,6 +12463,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 142.2818,
       "duration": 0.1035,
@@ -12281,6 +12481,7 @@
     },
     {
       "note": "E5",
+      "speaker_melody_note": "E4",
       "playback_strength_multiplier": 1.05,
       "start": 142.399,
       "duration": 0.103,
@@ -12432,6 +12633,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G4",
       "playback_strength_multiplier": 1.05,
       "start": 144.7954,
       "duration": 0.4481,
@@ -12500,6 +12702,7 @@
     },
     {
       "note": "F5",
+      "speaker_melody_note": "F4",
       "playback_strength_multiplier": 1.05,
       "start": 145.7185,
       "duration": 0.4483,
@@ -12534,6 +12737,7 @@
     },
     {
       "note": "E5",
+      "speaker_melody_note": "E4",
       "playback_strength_multiplier": 1.05,
       "start": 146.1805,
       "duration": 0.4551,
@@ -12568,6 +12772,7 @@
     },
     {
       "note": "F5",
+      "speaker_melody_note": "F4",
       "playback_strength_multiplier": 1.05,
       "start": 146.6492,
       "duration": 0.4551,
@@ -12602,6 +12807,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G4",
       "playback_strength_multiplier": 1.05,
       "start": 147.118,
       "duration": 0.4551,
@@ -12619,6 +12825,7 @@
     },
     {
       "note": "E5",
+      "speaker_melody_note": "E4",
       "playback_strength_multiplier": 1.05,
       "start": 147.5867,
       "duration": 0.4553,
@@ -12653,6 +12860,7 @@
     },
     {
       "note": "D5",
+      "speaker_melody_note": "D4",
       "playback_strength_multiplier": 1.05,
       "start": 148.0559,
       "duration": 0.75,
@@ -12670,6 +12878,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 149.0083,
       "duration": 0.4623,
@@ -12687,6 +12896,7 @@
     },
     {
       "note": "B4",
+      "speaker_melody_note": "B3",
       "start": 149.4845,
       "duration": 0.4626,
       "velocity": 64,
@@ -12720,6 +12930,7 @@
     },
     {
       "note": "E5",
+      "speaker_melody_note": "E4",
       "playback_strength_multiplier": 1.05,
       "start": 149.9612,
       "duration": 0.75,
@@ -12737,6 +12948,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G3",
       "playback_strength_multiplier": 1.05,
       "start": 150.0015,
       "duration": 0.75,
@@ -12754,6 +12966,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 150.0418,
       "duration": 0.75,
@@ -12788,6 +13001,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G3",
       "playback_strength_multiplier": 1.05,
       "start": 150.9289,
       "duration": 0.01,
@@ -12805,6 +13019,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 151.4128,
       "duration": 0.2278,
@@ -12822,6 +13037,7 @@
     },
     {
       "note": "D5",
+      "speaker_melody_note": "D4",
       "playback_strength_multiplier": 1.05,
       "start": 151.6547,
       "duration": 0.2281,
@@ -12856,6 +13072,7 @@
     },
     {
       "note": "E5",
+      "speaker_melody_note": "E4",
       "playback_strength_multiplier": 1.05,
       "start": 151.8972,
       "duration": 0.4775,
@@ -12890,6 +13107,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G3",
       "playback_strength_multiplier": 1.05,
       "start": 152.389,
       "duration": 0.4775,
@@ -12924,6 +13142,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 152.8808,
       "duration": 0.4775,
@@ -12941,6 +13160,7 @@
     },
     {
       "note": "E5",
+      "speaker_melody_note": "E4",
       "playback_strength_multiplier": 1.05,
       "start": 153.3726,
       "duration": 0.2316,
@@ -12958,6 +13178,7 @@
     },
     {
       "note": "F5",
+      "speaker_melody_note": "F4",
       "playback_strength_multiplier": 1.05,
       "start": 153.6185,
       "duration": 0.2318,
@@ -12992,6 +13213,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G4",
       "playback_strength_multiplier": 1.05,
       "start": 153.8649,
       "duration": 0.4854,
@@ -13026,6 +13248,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G3",
       "playback_strength_multiplier": 1.05,
       "start": 154.3649,
       "duration": 0.4854,
@@ -13060,6 +13283,7 @@
     },
     {
       "note": "E5",
+      "speaker_melody_note": "E4",
       "playback_strength_multiplier": 1.05,
       "start": 154.8649,
       "duration": 0.4854,
@@ -13077,6 +13301,7 @@
     },
     {
       "note": "F5",
+      "speaker_melody_note": "F4",
       "playback_strength_multiplier": 1.05,
       "start": 155.3649,
       "duration": 0.2354,
@@ -13094,6 +13319,7 @@
     },
     {
       "note": "E5",
+      "speaker_melody_note": "E4",
       "playback_strength_multiplier": 1.05,
       "start": 155.6149,
       "duration": 0.2357,
@@ -13128,6 +13354,7 @@
     },
     {
       "note": "D5",
+      "speaker_melody_note": "D4",
       "playback_strength_multiplier": 1.05,
       "start": 155.8654,
       "duration": 0.75,
@@ -13179,6 +13406,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 157.6451,
       "duration": 0.1123,
@@ -13196,6 +13424,7 @@
     },
     {
       "note": "E5",
+      "speaker_melody_note": "E4",
       "playback_strength_multiplier": 1.05,
       "start": 157.7722,
       "duration": 0.112,
@@ -13347,6 +13576,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 159.9152,
       "duration": 0.5156,
@@ -13364,6 +13594,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G4",
       "playback_strength_multiplier": 1.05,
       "start": 159.9576,
       "duration": 0.4732,
@@ -13415,6 +13646,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G4",
       "playback_strength_multiplier": 1.05,
       "start": 160.4308,
       "duration": 0.01,
@@ -13483,6 +13715,7 @@
     },
     {
       "note": "F5",
+      "speaker_melody_note": "F4",
       "playback_strength_multiplier": 1.05,
       "start": 161.4715,
       "duration": 0.3794,
@@ -13500,6 +13733,7 @@
     },
     {
       "note": "D5",
+      "speaker_melody_note": "D4",
       "playback_strength_multiplier": 1.05,
       "start": 161.8663,
       "duration": 0.1162,
@@ -13534,6 +13768,7 @@
     },
     {
       "note": "E5",
+      "speaker_melody_note": "E4",
       "playback_strength_multiplier": 1.05,
       "start": 161.9978,
       "duration": 0.516,
@@ -13568,6 +13803,7 @@
     },
     {
       "note": "F5",
+      "speaker_melody_note": "F4",
       "playback_strength_multiplier": 1.05,
       "start": 162.5294,
       "duration": 0.5201,
@@ -13602,6 +13838,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G4",
       "playback_strength_multiplier": 1.05,
       "start": 163.0652,
       "duration": 0.5253,
@@ -13704,6 +13941,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 165.8161,
       "duration": 0.2665,
@@ -13721,6 +13959,7 @@
     },
     {
       "note": "B4",
+      "speaker_melody_note": "B3",
       "start": 166.0991,
       "duration": 0.2665,
       "velocity": 64,
@@ -13754,6 +13993,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 166.3821,
       "duration": 0.75,
@@ -13805,6 +14045,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 168.1047,
       "duration": 0.277,
@@ -13822,6 +14063,7 @@
     },
     {
       "note": "D5",
+      "speaker_melody_note": "D4",
       "playback_strength_multiplier": 1.05,
       "start": 168.3989,
       "duration": 0.277,
@@ -13856,6 +14098,7 @@
     },
     {
       "note": "E5",
+      "speaker_melody_note": "E4",
       "playback_strength_multiplier": 1.05,
       "start": 168.693,
       "duration": 0.5715,
@@ -13890,6 +14133,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G3",
       "playback_strength_multiplier": 1.05,
       "start": 169.2819,
       "duration": 0.5825,
@@ -13924,6 +14168,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 169.8819,
       "duration": 0.5825,
@@ -13941,6 +14186,7 @@
     },
     {
       "note": "E5",
+      "speaker_melody_note": "E4",
       "playback_strength_multiplier": 1.05,
       "start": 170.4819,
       "duration": 0.2875,
@@ -13958,6 +14204,7 @@
     },
     {
       "note": "F5",
+      "speaker_melody_note": "F4",
       "playback_strength_multiplier": 1.05,
       "start": 170.7873,
       "duration": 0.2883,
@@ -13992,6 +14239,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G4",
       "playback_strength_multiplier": 1.05,
       "start": 171.0934,
       "duration": 0.5944,
@@ -14026,6 +14274,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G3",
       "playback_strength_multiplier": 1.05,
       "start": 171.7057,
       "duration": 0.6044,
@@ -14060,6 +14309,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 172.3283,
       "duration": 0.6068,
@@ -14077,6 +14327,7 @@
     },
     {
       "note": "F5",
+      "speaker_melody_note": "F4",
       "playback_strength_multiplier": 1.05,
       "start": 172.9533,
       "duration": 0.2964,
@@ -14094,6 +14345,7 @@
     },
     {
       "note": "E5",
+      "speaker_melody_note": "E4",
       "playback_strength_multiplier": 1.05,
       "start": 173.2683,
       "duration": 0.3005,
@@ -14128,6 +14380,7 @@
     },
     {
       "note": "D5",
+      "speaker_melody_note": "D4",
       "playback_strength_multiplier": 1.05,
       "start": 173.5874,
       "duration": 0.75,
@@ -14179,6 +14432,7 @@
     },
     {
       "note": "G5",
+      "speaker_melody_note": "G3",
       "playback_strength_multiplier": 1.05,
       "start": 174.8692,
       "duration": 0.75,
@@ -14213,6 +14467,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 177.4607,
       "duration": 0.75,
@@ -14247,6 +14502,7 @@
     },
     {
       "note": "C5",
+      "speaker_melody_note": "C4",
       "playback_strength_multiplier": 1.05,
       "start": 178.4285,
       "duration": 0.75,
@@ -14281,6 +14537,7 @@
     },
     {
       "note": "E5",
+      "speaker_melody_note": "E4",
       "playback_strength_multiplier": 1.05,
       "start": 179.3962,
       "duration": 0.75,
@@ -14298,6 +14555,7 @@
     },
     {
       "note": "A5",
+      "speaker_melody_note": "A3",
       "playback_strength_multiplier": 1.05,
       "start": 180.364,
       "duration": 0.75,

@@ -4,6 +4,7 @@ import type { LoadedSong, SongNote } from "./songTypes";
 import { FRONTEND_INSTRUMENT_MAP } from "./instrumentMap";
 
 export type ArrangementSettings = {
+  speakerBacking?: boolean;
   strength: number;
   tempo: "normal" | "slower";
   mode: "melody" | "harmony";
@@ -13,11 +14,11 @@ const SLOWER_TEMPO_SCALE = 1.25;
 
 export function buildScheduleFromBuiltInSong(song: LoadedSong, settings: ArrangementSettings): ActuatorSchedule {
   const effectiveSettings: ArrangementSettings =
-    song.category === "hardware_trial" ? { ...settings, tempo: "normal", mode: "melody" } : settings;
+    song.category === "hardware_trial" ? { ...settings, tempo: "normal", mode: "melody", speakerBacking: false } : settings;
   const profile = song.category === "hardware_trial" ? undefined : song.performance_profile;
   const baseTempo = profile?.tempo_bpm ?? song.tempo_bpm;
   const scale = song.category === "hardware_trial" ? 1 : songTimeScale(song, effectiveSettings.tempo);
-  const selectedNotes = song.category === "hardware_trial" || effectiveSettings.mode === "harmony"
+  const selectedNotes = song.category === "hardware_trial" || (effectiveSettings.mode === "harmony" && !effectiveSettings.speakerBacking)
     ? song.notes
     : song.notes.filter(note => !["accompaniment", "support"].includes(note.role ?? ""));
   const notes = scaleNotes(selectedNotes, scale);
@@ -106,15 +107,16 @@ function buildCommands(notes: SongNote[], settings: ArrangementSettings): Actuat
 }
 
 function createCommand(note: SongNote, commandNumber: number, settings: ArrangementSettings, strengthOverride?: number): ActuatorCommand {
-  const mapping = FRONTEND_INSTRUMENT_MAP[note.note];
+  const pitch = settings.speakerBacking ? note.speaker_melody_note ?? note.note : note.note;
+  const mapping = FRONTEND_INSTRUMENT_MAP[pitch];
   if (!mapping) {
-    throw new Error(`No frontend instrument mapping exists for note ${note.note}.`);
+    throw new Error(`No frontend instrument mapping exists for note ${pitch}.`);
   }
 
   return {
     command_id: `cmd_${String(commandNumber).padStart(4, "0")}`,
     start_time_seconds: roundSeconds(note.start),
-    note: note.note,
+    note: pitch,
     instrument_id: mapping.instrument_id,
     actuator_channel: mapping.actuator_channel,
     action: "shake",
