@@ -3,7 +3,7 @@
 import { useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { SONG_LIBRARY_GROUPS, songLibraryGroup, songLibraryGroupLabel } from "@/lib/songLibraryGroups";
-import { AlbumCover, SpeakerBacking } from "./SongMedia";
+import { DisplayCover, SpeakerBacking } from "./SongMedia";
 import { BrandMark, Icon, formatTime } from "./StudioShell";
 import { useStudio } from "./runtime/useStudio";
 import { QueueResizeHandle } from "./QueueResizeHandle";
@@ -38,7 +38,7 @@ export function StudioPerformance() {
       <div className="performance-columns" style={{ "--queue-width": `${queueDraft ?? s.preferences.queueWidth}px` } as CSSProperties}>
         <div className="performance-main">
           <section className="performance-current" aria-label="Selected song">
-            <div className={`performance-art${playing ? " is-playing" : ""}`}><AlbumCover id={selected?.id} link><BrandMark /><span>ANGKLOBOT SESSIONS</span></AlbumCover></div>
+            <div className={`performance-art${playing ? " is-playing" : ""}`}><DisplayCover song={selected} playing={playing}><BrandMark /><span>ANGKLOBOT SESSIONS</span></DisplayCover></div>
             <div className="performance-current-copy">
               <p className="performance-kicker"><span className={playing ? "is-playing" : ""} />{playing ? "NOW PLAYING" : "SELECTED"} · {outputLabel.toUpperCase()}</p>
               <h2>{s.songStatus === "loading" ? "Preparing arrangement…" : selected?.title ?? "Choose a song"}</h2>

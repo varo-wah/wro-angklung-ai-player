@@ -1,6 +1,6 @@
 "use client";
 
-import { AlbumCover } from "./SongMedia";
+import { DisplayCover } from "./SongMedia";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef, useState, type CSSProperties, type ReactNode } from "react";
@@ -295,6 +295,7 @@ export function volumeOptions(current: number) {
 
 function StudioPlayer() {
   const { snapshot: s, actions: a, robotMode, outputLabel, toggleOutput } = useStudio();
+  const selected = s.catalog.find(song => song.id === s.selectedSongId);
   const playing = s.playback === "playing";
   const canPlay =
     s.songStatus === "ready" &&
@@ -307,13 +308,13 @@ function StudioPlayer() {
     <footer className="studio-player" aria-label={outputLabel + " player"}>
       <div className="studio-player-song">
         <div className="studio-mini-art">
-          <AlbumCover id={s.selectedSongId}><BrandMark /></AlbumCover>
+          <DisplayCover song={selected} playing={playing}><BrandMark /></DisplayCover>
         </div>
         <div>
           <strong>
             {s.songStatus === "loading"
               ? "Preparing arrangement…"
-              : (s.catalog.find(song => song.id === s.selectedSongId)?.title ?? "Choose your first song")}
+              : (selected?.title ?? "Choose your first song")}
           </strong>
           <small>{outputLabel}</small>
         </div>

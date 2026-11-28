@@ -230,8 +230,8 @@
 .studio-calibration-panel p { margin:10px 0; line-height:1.6; }
 .studio-manual-note small { font-size:12px; color:var(--muted); }
 
-.performance-art:has(.record-link) { display:block; aspect-ratio:1; height:auto; border:0; }
-.performance-art:has(.record-link)::before,.performance-art:has(.record-link)::after { content:none; }
+.performance-art:has(.display-cover) { display:block; aspect-ratio:1; height:auto; border:0; }
+.performance-art:has(.display-cover)::before,.performance-art:has(.display-cover)::after { content:none; }
 .studio-row-number:has(.record-cover) { height:28px; }
 .studio-mini-art:has(.record-cover) { padding:0; overflow:hidden; }
-@media (max-width:680px) { .performance-art:has(.record-link) { width:54px; align-self:flex-start; } }
+@media (max-width:680px) { .performance-art:has(.display-cover) { width:54px; align-self:flex-start; } }

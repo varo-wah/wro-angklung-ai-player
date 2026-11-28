@@ -4,7 +4,7 @@ import { createRoot } from "react-dom/client";
 import { SONG_LIBRARY_GROUPS, songLibraryGroup, songLibraryGroupLabel } from "../../lib/songLibraryGroups";
 import { createBrowserPorts } from "./runtime/browserAdapters";
 import { StudioController } from "./runtime/studioController";
-import { AlbumCover, SpeakerBacking } from "./SongMedia";
+import { AlbumCover, DisplayCover, SpeakerBacking } from "./SongMedia";
 import { BambooArtwork } from "./BambooArtwork";
 
 const player = new StudioController(createBrowserPorts());
@@ -30,7 +30,7 @@ function PublicLibrary() {
 
   return <div className="library-layout">
     <section className="listen-card" aria-label="Audio preview">
-      <div className="art"><AlbumCover id={selected?.id} link><BambooArtwork /></AlbumCover></div>
+      <div className="art"><DisplayCover song={selected} playing={playing}><BambooArtwork /></DisplayCover></div>
       <div className="listen-copy"><p className="caption">{playing ? "Now playing" : s.playback === "paused" ? "Paused" : "Audio preview"}</p>
         <h2>{selected?.title ?? "Choose a song"}</h2>
         {selected && <p className="collection">{songLibraryGroupLabel(selected)}</p>}
