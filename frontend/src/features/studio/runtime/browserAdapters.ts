@@ -32,6 +32,9 @@ export function createBrowserPorts(): StudioPorts {
       playNote: (note, duration, strength) => {
         if (audioOwner === owner) browserAudio.playNote(note, duration, strength);
       },
+      playBackingNote: (note, duration, strength) => {
+        if (audioOwner === owner) browserAudio.playBackingNote(note, duration, strength);
+      },
       setMuted: (value) => {
         muted = value;
         if (audioOwner === owner) browserAudio.setMuted(value);
@@ -42,10 +45,11 @@ export function createBrowserPorts(): StudioPorts {
         if (audioOwner === owner) browserAudio.stopAll();
       },
     },
-    createPlayback: (schedule, callbacks) => new PlaybackEngine(
+    createPlayback: (schedule, callbacks, speakerNotes) => new PlaybackEngine(
       schedule.commands,
       schedule.timing.total_duration_seconds,
       callbacks,
+      speakerNotes,
     ),
   };
 }

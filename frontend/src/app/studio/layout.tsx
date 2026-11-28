@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { StudioWorkspace } from "@/features/studio/StudioWorkspace";
 import "./studio.css";
 import "./performance.css";
+import "../../features/studio/songMedia.css";
 import "./appearance.css";
 import "./devices.css";
 

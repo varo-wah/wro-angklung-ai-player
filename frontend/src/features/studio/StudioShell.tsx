@@ -1,5 +1,6 @@
 "use client";
 
+import { AlbumCover } from "./SongMedia";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef, useState, type CSSProperties, type ReactNode } from "react";
@@ -306,7 +307,7 @@ function StudioPlayer() {
     <footer className="studio-player" aria-label={outputLabel + " player"}>
       <div className="studio-player-song">
         <div className="studio-mini-art">
-          <BrandMark />
+          <AlbumCover id={s.selectedSongId}><BrandMark /></AlbumCover>
         </div>
         <div>
           <strong>

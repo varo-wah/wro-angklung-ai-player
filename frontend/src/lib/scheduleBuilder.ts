@@ -1,3 +1,4 @@
+import { songTimeScale } from "./speakerPart";
 import type { ActuatorCommand, ActuatorSchedule } from "./types";
 import type { LoadedSong, SongNote } from "./songTypes";
 import { FRONTEND_INSTRUMENT_MAP } from "./instrumentMap";
@@ -15,7 +16,7 @@ export function buildScheduleFromBuiltInSong(song: LoadedSong, settings: Arrange
     song.category === "hardware_trial" ? { ...settings, tempo: "normal", mode: "melody" } : settings;
   const profile = song.category === "hardware_trial" ? undefined : song.performance_profile;
   const baseTempo = profile?.tempo_bpm ?? song.tempo_bpm;
-  const scale = (song.tempo_bpm / baseTempo) * (effectiveSettings.tempo === "slower" ? SLOWER_TEMPO_SCALE : 1);
+  const scale = song.category === "hardware_trial" ? 1 : songTimeScale(song, effectiveSettings.tempo);
   const selectedNotes = song.category === "hardware_trial" || effectiveSettings.mode === "harmony"
     ? song.notes
     : song.notes.filter(note => !["accompaniment", "support"].includes(note.role ?? ""));

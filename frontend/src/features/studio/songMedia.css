@@ -1,0 +1,5 @@
+.record-cover { display:block; height:100%; width:100%; object-fit:contain; }
+.record-link { display:block; width:100%; height:100%; overflow:hidden; }
+.speaker-backing { display:flex; align-items:center; gap:.55rem; margin:.7rem 0; font-size:.9rem; cursor:pointer; }
+.speaker-backing input { accent-color:#98b778; width:17px; height:17px; }
+.speaker-backing small { display:block; font-size:.73rem; opacity:.8; }

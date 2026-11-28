@@ -71,3 +71,5 @@ footer button,.catalog p button { border:0; background:none; padding:4px 0; text
   .intro { margin-bottom:1.2rem; }
   .tools { gap:6px; }
 }
+.art .record-link { min-height:0; }
+.disc:has(.record-cover) { border:0; overflow:hidden; border-radius:4px; }

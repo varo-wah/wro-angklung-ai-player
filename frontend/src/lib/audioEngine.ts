@@ -92,6 +92,36 @@ export class AudioEngine {
     oscillator.stop(now + toneDuration);
   }
 
+  playBackingNote(note: string, duration: number, strength: number): void {
+    if (this.muted || !Number.isFinite(duration) || duration <= 0 || strength <= 0) return;
+    const frequency = noteToFrequency(note);
+    const level = Math.min(1, strength) * 0.085;
+    if (this.useHtmlAudioFallback) {
+      void this.playHtmlTone(frequency, duration, level).catch(() => {});
+      return;
+    }
+    const context = this.getContext();
+    const now = context.currentTime;
+    const voice = context.createOscillator();
+    const gain = context.createGain();
+    voice.type = "triangle";
+    voice.frequency.value = frequency;
+    gain.gain.setValueAtTime(0.00001, now);
+    gain.gain.linearRampToValueAtTime(level, now + Math.min(0.012, duration / 4));
+    gain.gain.exponentialRampToValueAtTime(Math.max(level * 0.24, 0.00001), now + duration * 0.8);
+    gain.gain.exponentialRampToValueAtTime(0.00001, now + duration);
+    voice.connect(gain);
+    gain.connect(context.destination);
+    this.activeOscillators.add(voice);
+    voice.onended = () => {
+      this.activeOscillators.delete(voice);
+      voice.disconnect();
+      gain.disconnect();
+    };
+    voice.start(now);
+    voice.stop(now + duration);
+  }
+
   stopAll(): void {
     for (const oscillator of this.activeOscillators) {
       try {

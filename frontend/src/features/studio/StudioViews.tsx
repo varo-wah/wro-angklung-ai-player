@@ -13,6 +13,7 @@ import type { SongCatalogEntry } from "@/lib/songTypes";
 import { useStudio } from "./runtime/useStudio";
 import { Icon, formatTime, volumeOptions } from "./StudioShell";
 
+import { AlbumCover } from "./SongMedia";
 import { BambooArtwork } from "./BambooArtwork";
 
 function SongArt({
@@ -301,13 +302,13 @@ export function StudioLibrary() {
               onClick={() => void a.selectSong(song.id)}
               aria-label={`Select ${song.title}`}
             >
-              <span className="studio-row-number">
+              <span className="studio-row-number"><AlbumCover id={song.id}>
                 {s.selectedSongId === song.id ? (
                   <Icon name="check" size={17} />
                 ) : (
                   String(i + 1).padStart(2, "0")
                 )}
-              </span>
+              </AlbumCover></span>
               <span>
                 <strong>{song.title}</strong>
                 <small>

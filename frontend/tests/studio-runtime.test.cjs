@@ -261,8 +261,8 @@ function harness(options = {}) {
       stopAll: () => { audio.stops++; },
       playNote: (...note) => { if (options.noteError) throw new Error('audio disconnected'); audio.notes.push(note); },
     },
-    createPlayback: (schedule, callbacks) => {
-      const instance = { schedule, callbacks, plays: [], stops: 0, pausedAt: 0.7,
+    createPlayback: (schedule, callbacks, speakerNotes) => {
+      const instance = { schedule, callbacks, speakerNotes, plays: [], stops: 0, pausedAt: 0.7,
         play(seconds) { this.plays.push(seconds); callbacks.onTimeUpdate(seconds); },
         pause() { return this.pausedAt; },
         stop() { this.stops++; callbacks.onTimeUpdate(0); },
@@ -848,4 +848,34 @@ test('a released manual start cannot disarm a newer hold', async () => {
   const request = await second;
   assert.equal(await h.controller.pulseManualNote(request, 30), true);
   h.controller.dispose();
+});
+
+test('speaker backing uses scored timing while both robot transports receive only melody', async () => {
+  for (const buffered of [false, true]) {
+    const h = harness();
+    const heard = [], sent = [];
+    let uploaded;
+    h.ports.audio.playBackingNote = (...args) => heard.push(args);
+    await h.controller.initialize();
+    h.controller.setMode('harmony');
+    h.controller.setTempo('slower');
+    h.controller.setRobot({ connected: true,
+      preparePlayback: async notes => { uploaded = notes; },
+      sendNote: async command => { sent.push(command.note); }, disarm: async () => {} }, buffered);
+    h.controller.setSpeakerBacking(true);
+    await h.controller.play();
+    const active = h.playback.at(-1);
+    assert.deepEqual(Array.from(uploaded, n => n.note), ['G4', 'A4']);
+    assert.deepEqual(Array.from(active.speakerNotes, n => [n.note, n.start, n.duration]), [['G3', 1.25, 0.3125]]);
+    active.callbacks.onCommand(uploaded[1]);
+    active.callbacks.onSpeakerNote(active.speakerNotes[0], 0.3125);
+    assert.deepEqual(sent, ['A4']);
+    assert.equal(heard[0][0], 'G3');
+    h.controller.seek(1.4);
+    active.callbacks.onSpeakerNote(active.speakerNotes[0], 0.1);
+    assert.equal(heard.length, 1);
+    h.controller.setSpeakerBacking(false);
+    assert.ok(h.controller.getSnapshot().schedule.commands.some(n => n.note === 'G3'));
+    h.controller.dispose();
+  }
 });

@@ -1,9 +1,11 @@
+import type { SongNote } from "./songTypes";
 import type { ActuatorCommand } from "./types";
 
 type PlaybackCallbacks = {
   onCommand: (command: ActuatorCommand) => void;
   onTimeUpdate: (elapsedSeconds: number) => void;
   onComplete: () => void;
+  onSpeakerNote?: (note: SongNote, remaining: number) => void;
 };
 
 export class PlaybackEngine {
@@ -17,6 +19,7 @@ export class PlaybackEngine {
     private readonly commands: ActuatorCommand[],
     private readonly totalDurationSeconds: number,
     private readonly callbacks: PlaybackCallbacks,
+    private readonly speakerNotes: readonly SongNote[] = [],
   ) {}
 
   play(fromSeconds: number) {
@@ -38,6 +41,15 @@ export class PlaybackEngine {
         }
       }, commandMs - fromMs);
       this.timers.push(timer);
+    }
+
+    for (const note of this.speakerNotes) {
+      const start = Math.max(note.start, fromSeconds);
+      const remaining = note.start + note.duration - start;
+      if (remaining <= 0) continue;
+      this.timers.push(window.setTimeout(() => {
+        if (sessionId === this.sessionId) this.callbacks.onSpeakerNote?.(note, remaining);
+      }, (start - fromSeconds) * 1000));
     }
 
     const completeMs = Math.max(0, this.totalDurationSeconds * 1000 - fromMs);

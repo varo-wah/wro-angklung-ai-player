@@ -1,4 +1,4 @@
-import type { LoadedSong, SongCatalogEntry } from "../../../lib/songTypes";
+import type { LoadedSong, SongCatalogEntry, SongNote } from "../../../lib/songTypes";
 import type { ActuatorCommand, ActuatorSchedule } from "../../../lib/types";
 
 /** Replace these adapters when packaging Studio for another platform. */
@@ -15,6 +15,7 @@ export interface PreferenceStore {
 export interface PreviewAudio {
   ensureReady(): Promise<void>;
   playNote(note: string, durationSeconds: number, strength: number): void;
+  playBackingNote(note: string, duration: number, strength: number): void;
   setMuted(muted: boolean): void;
   stopAll(): void;
 }
@@ -29,13 +30,14 @@ export interface PlaybackCallbacks {
   onCommand(command: ActuatorCommand): void;
   onTimeUpdate(seconds: number): void;
   onComplete(): void;
+  onSpeakerNote?(note: SongNote, remaining: number): void;
 }
 
 export interface StudioPorts {
   repository: SongRepository;
   preferences: PreferenceStore;
   audio: PreviewAudio;
-  createPlayback(schedule: ActuatorSchedule, callbacks: PlaybackCallbacks): PreviewPlayback;
+  createPlayback(schedule: ActuatorSchedule, callbacks: PlaybackCallbacks, speakerNotes?: readonly SongNote[]): PreviewPlayback;
 }
 
 export type StudioPreferences = {

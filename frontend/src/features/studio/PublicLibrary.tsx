@@ -1,8 +1,10 @@
+import "./songMedia.css";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { createRoot } from "react-dom/client";
 import { SONG_LIBRARY_GROUPS, songLibraryGroup, songLibraryGroupLabel } from "../../lib/songLibraryGroups";
 import { createBrowserPorts } from "./runtime/browserAdapters";
 import { StudioController } from "./runtime/studioController";
+import { AlbumCover, SpeakerBacking } from "./SongMedia";
 import { BambooArtwork } from "./BambooArtwork";
 
 const player = new StudioController(createBrowserPorts());
@@ -28,10 +30,11 @@ function PublicLibrary() {
 
   return <div className="library-layout">
     <section className="listen-card" aria-label="Audio preview">
-      <div className="art"><BambooArtwork /></div>
+      <div className="art"><AlbumCover id={selected?.id} link><BambooArtwork /></AlbumCover></div>
       <div className="listen-copy"><p className="caption">{playing ? "Now playing" : s.playback === "paused" ? "Paused" : "Audio preview"}</p>
         <h2>{selected?.title ?? "Choose a song"}</h2>
         {selected && <p className="collection">{songLibraryGroupLabel(selected)}</p>}
+        <SpeakerBacking state={s} change={player.setSpeakerBacking} />
         <div className="transport"><button onClick={listen} disabled={!canPlay || s.playback === "starting"}>{playing ? "Ⅱ　Pause" : "▶　Play preview"}</button>
           <span>{time(s.positionSeconds)} / {time(s.durationSeconds)}</span></div>
       </div>
@@ -51,7 +54,7 @@ function PublicLibrary() {
         const pause = current && playing;
         return <li key={song.id}><button className="song" data-selected={current} aria-label={(pause ? "Pause " : "Play ") + song.title}
           onClick={() => current && canPlay ? listen() : void player.playSong(song.id)}>
-          <span className="disc" aria-hidden="true">{pause ? "Ⅱ" : "▶"}</span><span><strong>{song.title}</strong><small>{songLibraryGroupLabel(song)}</small></span>
+          <span className="disc" aria-hidden="true"><AlbumCover id={song.id}>{pause ? "Ⅱ" : "▶"}</AlbumCover></span><span><strong>{song.title}</strong><small>{songLibraryGroupLabel(song)}</small></span>
         </button></li>;
       })}</ul>
     </section>

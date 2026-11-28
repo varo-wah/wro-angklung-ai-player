@@ -229,3 +229,9 @@
 .studio-calibration-panel button { padding:12px 16px; margin:8px 8px 8px 0; border:1px solid var(--line); border-radius:8px; background:var(--selected); color:var(--selected-ink); }
 .studio-calibration-panel p { margin:10px 0; line-height:1.6; }
 .studio-manual-note small { font-size:12px; color:var(--muted); }
+
+.performance-art:has(.record-link) { display:block; aspect-ratio:1; height:auto; border:0; }
+.performance-art:has(.record-link)::before,.performance-art:has(.record-link)::after { content:none; }
+.studio-row-number:has(.record-cover) { height:28px; }
+.studio-mini-art:has(.record-cover) { padding:0; overflow:hidden; }
+@media (max-width:680px) { .performance-art:has(.record-link) { width:54px; align-self:flex-start; } }

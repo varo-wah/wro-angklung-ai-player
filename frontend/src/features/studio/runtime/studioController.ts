@@ -1,3 +1,5 @@
+import { buildSpeakerPart, isSpeakerNote } from "../../../lib/speakerPart";
+import type { SongNote } from "../../../lib/songTypes";
 import { getVisibleCatalogSongs } from "../../../lib/songCatalog";
 import { buildScheduleFromBuiltInSong } from "../../../lib/scheduleBuilder";
 import { validateMotorSafety, type SafetyReport } from "../../../lib/safetyValidator";
@@ -13,6 +15,8 @@ export type QueueEntry = { key: number; songId: string };
 export type RepeatMode = "off" | "all" | "one";
 
 export type StudioSnapshot = {
+  speakerBacking: boolean;
+  hasSpeakerPart: boolean;
   inputMode: "player" | "conduct";
   conductReady: boolean;
   catalog: SongCatalogEntry[];
@@ -39,6 +43,7 @@ export type StudioSnapshot = {
 /** Application state and playback policy, independent of React and browser APIs. */
 export class StudioController {
   private snapshot: StudioSnapshot = {
+    speakerBacking: false, hasSpeakerPart: false,
     inputMode: "player", conductReady: false,
     catalog: [], catalogStatus: "idle", selectedSongId: null, song: null, songStatus: "idle",
     schedule: null, safety: null, validationErrors: [], playback: "idle", positionSeconds: 0,
@@ -51,6 +56,7 @@ export class StudioController {
   private catalogRequest = 0;
   private songRequest = 0;
   private playbackRequest = 0;
+  private speakerNotes: SongNote[] = [];
   private engine: PreviewPlayback | null = null;
   private sweeping = false;
   private bufferedRobot = false;
@@ -129,7 +135,8 @@ export class StudioController {
   }
 
   private async unlockOutput() {
-    if (!this.robot) return this.ports.audio.ensureReady();
+    if (!this.robot || this.speakerNotes.length) await this.ports.audio.ensureReady();
+    if (!this.robot) return;
     if (!this.robot.connected) throw new Error("Connect the angklung on the Mac before playing.");
   }
 
@@ -213,7 +220,7 @@ export class StudioController {
     if (this.snapshot.selectedSongId === id && this.snapshot.songStatus === "ready") return;
     const request = ++this.songRequest;
     this.haltPlayback();
-    this.publish({ selectedSongId: id, song: null, songStatus: "loading", schedule: null, safety: null,
+    this.publish({ selectedSongId: id, hasSpeakerPart: false, song: null, songStatus: "loading", schedule: null, safety: null,
       validationErrors: [], positionSeconds: 0, durationSeconds: 0, playback: "idle", activeNotes: [], error: null });
     try {
       const song = await this.ports.repository.loadSong(entry);
@@ -221,7 +228,7 @@ export class StudioController {
       if (song.active === false || song.playable === false || song.category === "hardware_trial") {
         throw new Error("This arrangement is not available for Studio preview.");
       }
-      this.publish({ song, songStatus: "ready", preferences: { ...this.snapshot.preferences, lastSongId: id } });
+      this.publish({ song, hasSpeakerPart: song.notes.some(isSpeakerNote), songStatus: "ready", preferences: { ...this.snapshot.preferences, lastSongId: id } });
       this.rebuildSchedule();
       this.persist();
     } catch (error) {
@@ -256,7 +263,9 @@ export class StudioController {
         await this.stopping;
         if (!current()) return;
         if (this.snapshot.safety?.overall !== "PASSED" || !robot.connected) throw new Error("Check the robot connection and arrangement before playing.");
-        await robot.preparePlayback(outputSchedule.commands, fromSeconds);
+        // A seek into an accompaniment-only outro needs no armed motor schedule.
+        if (!this.speakerNotes.length || outputSchedule.commands.some(note => note.start_time_seconds >= fromSeconds))
+          await robot.preparePlayback(outputSchedule.commands, fromSeconds);
         if (!current()) return;
       }
       this.engine = this.ports.createPlayback(outputSchedule, {
@@ -273,6 +282,12 @@ export class StudioController {
             this.failPlayback(error);
           }
         },
+        onSpeakerNote: (note, remaining) => {
+          if (!current()) return;
+          const volume = robot ? 1 : this.snapshot.preferences.volume / 100;
+          try { this.ports.audio.playBackingNote(note.note, remaining, 0.55 * volume * (note.playback_strength_multiplier ?? 1)); }
+          catch (error) { this.failPlayback(error); }
+        },
         onTimeUpdate: (seconds) => { if (current()) this.updatePosition(seconds); },
         onComplete: () => {
           if (!current()) return;
@@ -281,7 +296,7 @@ export class StudioController {
           if (this.snapshot.repeat === "one") void this.transitionTo(this.snapshot.queueIndex, true);
           else void this.advance(true);
         },
-      });
+      }, this.speakerNotes);
       this.publish({ playback: "playing" });
       this.engine.play(fromSeconds);
       if (!current()) return;
@@ -407,6 +422,19 @@ export class StudioController {
       // unlock it before scheduling more notes, preserving the current position.
       this.pause();
       void this.play();
+    }
+  };
+
+  setSpeakerBacking = (enabled: boolean): void => {
+    if (this.disposed || ["playing", "starting"].includes(this.snapshot.playback)) return;
+    this.publish({ speakerBacking: enabled });
+    this.rebuildSchedule();
+    if (enabled) {
+      // Unlock the host speaker in this gesture before a phone requests Play.
+      void this.ports.audio.ensureReady().catch(error => {
+        if (!this.disposed && this.snapshot.speakerBacking)
+          this.publish({ error: errorMessage(error, "Enable speaker audio on this device.") });
+      });
     }
   };
 
@@ -584,7 +612,7 @@ export class StudioController {
     previewConductNote: this.previewConductNote, silenceConductPreview: this.silenceConductPreview,
     initialize: this.initialize, reloadCatalog: this.reloadCatalog, selectSong: this.selectSong,
     play: this.play, pause: this.pause, stop: this.stop, seek: this.seek, setVolume: this.setVolume, setMuted: this.setMuted,
-    setTempo: this.setTempo, setMode: this.setMode, toggleFavorite: this.toggleFavorite, clearError: this.clearError,
+    setSpeakerBacking: this.setSpeakerBacking, setTempo: this.setTempo, setMode: this.setMode, toggleFavorite: this.toggleFavorite, clearError: this.clearError,
     setTheme: this.setTheme, setInterfaceScale: this.setInterfaceScale, setQueueWidth: this.setQueueWidth,
     savePlaylist: this.savePlaylist, deletePlaylist: this.deletePlaylist, playPlaylist: this.playPlaylist,
     addToQueue: this.addToQueue, removeFromQueue: this.removeFromQueue, moveInQueue: this.moveInQueue,
@@ -615,7 +643,12 @@ export class StudioController {
     const song = this.snapshot.song;
     if (!song) return;
     try {
-      const schedule = buildScheduleFromBuiltInSong(song, { strength: 0.6, tempo: this.snapshot.preferences.tempo, mode: this.snapshot.preferences.mode });
+      const { tempo, mode } = this.snapshot.preferences;
+      this.speakerNotes = this.snapshot.speakerBacking ? buildSpeakerPart(song, tempo) : [];
+      const schedule = buildScheduleFromBuiltInSong(song, { strength: 0.6, tempo, mode: this.speakerNotes.length ? "melody" : mode });
+      for (const note of this.speakerNotes) {
+        schedule.timing.total_duration_seconds = Math.max(schedule.timing.total_duration_seconds, note.start + note.duration);
+      }
       const validation = validateSchedulePayload(schedule);
       if (!validation.ok) {
         this.publish({ schedule: null, safety: null, durationSeconds: 0, validationErrors: validation.errors });
@@ -637,7 +670,7 @@ export class StudioController {
     ++this.transitionRequest;
     ++this.songRequest;
     this.haltPlayback();
-    this.publish({ selectedSongId: null, song: null, songStatus: "idle", schedule: null, safety: null,
+    this.publish({ selectedSongId: null, hasSpeakerPart: false, song: null, songStatus: "idle", schedule: null, safety: null,
       validationErrors: [], playback: "idle", positionSeconds: 0, durationSeconds: 0, activeNotes: [], queue: [], queueIndex: -1 });
   }
 

@@ -3,12 +3,13 @@
 import { useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { SONG_LIBRARY_GROUPS, songLibraryGroup, songLibraryGroupLabel } from "@/lib/songLibraryGroups";
+import { AlbumCover, SpeakerBacking } from "./SongMedia";
 import { BrandMark, Icon, formatTime } from "./StudioShell";
 import { useStudio } from "./runtime/useStudio";
 import { QueueResizeHandle } from "./QueueResizeHandle";
 
 export function StudioPerformance() {
-  const { snapshot: s, actions: a, robotMode, outputLabel } = useStudio();
+  const { snapshot: s, actions: a, robotMode, outputLabel, devices } = useStudio();
   const [query, setQuery] = useState("");
   const [collection, setCollection] = useState("all");
   const [group, setGroup] = useState("all");
@@ -37,11 +38,12 @@ export function StudioPerformance() {
       <div className="performance-columns" style={{ "--queue-width": `${queueDraft ?? s.preferences.queueWidth}px` } as CSSProperties}>
         <div className="performance-main">
           <section className="performance-current" aria-label="Selected song">
-            <div className={`performance-art${playing ? " is-playing" : ""}`} aria-hidden="true"><BrandMark /><span>ANGKLOBOT SESSIONS</span></div>
+            <div className={`performance-art${playing ? " is-playing" : ""}`}><AlbumCover id={selected?.id} link><BrandMark /><span>ANGKLOBOT SESSIONS</span></AlbumCover></div>
             <div className="performance-current-copy">
               <p className="performance-kicker"><span className={playing ? "is-playing" : ""} />{playing ? "NOW PLAYING" : "SELECTED"} · {outputLabel.toUpperCase()}</p>
               <h2>{s.songStatus === "loading" ? "Preparing arrangement…" : selected?.title ?? "Choose a song"}</h2>
               <p>{selected ? songLibraryGroupLabel(selected) : "Browse the library to get started."}{s.durationSeconds > 0 ? ` · ${formatTime(s.durationSeconds)}` : ""}</p>
+              {(!robotMode || devices?.session.role === "host") && <SpeakerBacking state={s} change={a.setSpeakerBacking} />}
               <div className="performance-current-actions">
                 <button className="performance-primary" disabled={!canPlay || s.playback === "starting"}
                   onClick={() => playing ? a.pause() : void a.play()}><Icon name={playing ? "pause" : "play"} size={18} />{playing ? "Pause" : s.playback === "starting" ? "Starting…" : robotMode ? "Play on angklung" : "Play preview"}</button>
