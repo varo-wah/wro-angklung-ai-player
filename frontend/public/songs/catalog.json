@@ -1184,7 +1184,7 @@
   },
   {
     "id": "dtmf_angklung_variation",
-    "title": "DtMF (Angklung Variation)",
+    "title": "DtMF (Intro + Chorus)",
     "aliases": [
       "DtMF",
       "Bad Bunny DtMF",
@@ -1201,7 +1201,7 @@
     "active": true,
     "visible_in_guest": true,
     "priority": "medium",
-    "reason": "Original 16-bar angklung variation on the intro harmony of Bad Bunny’s DtMF.",
+    "reason": "Short C-major rack cut of the instrumental intro and opening chorus melody from the Hal Leonard piano score.",
     "path": "/songs/arrangements/dtmf_angklung_variation.json"
   }
 ]

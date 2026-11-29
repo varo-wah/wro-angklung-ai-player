@@ -1,7 +1,7 @@
 {
   "format_version": "angklung_song.v1",
   "id": "dtmf_angklung_variation",
-  "title": "DtMF (Angklung Variation)",
+  "title": "DtMF (Intro + Chorus)",
   "aliases": [
     "DtMF",
     "Bad Bunny DtMF",
@@ -15,452 +15,349 @@
   "demo_safe": false,
   "has_validated_notes": true,
   "physical_rack_map": "G3-C6",
-  "tempo_bpm": 92,
+  "tempo_bpm": 113,
   "time_signature": "4/4",
   "playback_policy": "authored",
   "arrangement_policy": {
     "preserve_authored_dynamics": true
   },
   "metadata": {
-    "source": "Original angklung lead over transposed DtMF intro harmony. Chord reference: https://ukutabs.com/b/bad-bunny/dtmf/"
+    "source": "Hal Leonard Piano, Guitar & Vocals, DtMF by Bad Bunny | Piano & Lyrics. https://www.youtube.com/watch?v=XAU2Yk4dmG4",
+    "arrangement": "Concert E major to C major (-4 semitones). Single-note reduction of the intro and first chorus pickup and opening phrases, score measures 1–4 and 40–44.",
+    "sections": [
+      {
+        "name": "Intro",
+        "beat": 0
+      },
+      {
+        "name": "Chorus pickup",
+        "beat": 17.5
+      }
+    ]
   },
   "notes": [
     {
-      "note": "F4",
-      "beat": 0,
-      "duration_beats": 0.89,
+      "note": "C5",
+      "beat": 0.5,
+      "duration_beats": 0.47,
       "role": "melody"
     },
     {
-      "note": "A4",
-      "beat": 1.0,
-      "duration_beats": 0.667,
+      "note": "G5",
+      "beat": 1,
+      "duration_beats": 0.47,
       "role": "melody"
     },
     {
-      "note": "G4",
-      "beat": 1.75,
-      "duration_beats": 0.223,
-      "role": "melody"
-    },
-    {
-      "note": "A4",
-      "beat": 2.0,
-      "duration_beats": 0.89,
+      "note": "F5",
+      "beat": 1.5,
+      "duration_beats": 0.47,
       "role": "melody"
     },
     {
       "note": "C5",
-      "beat": 3.0,
-      "duration_beats": 0.89,
+      "beat": 2.5,
+      "duration_beats": 0.47,
       "role": "melody"
     },
     {
-      "note": "G4",
-      "beat": 4.0,
-      "duration_beats": 1.335,
+      "note": "G5",
+      "beat": 3,
+      "duration_beats": 0.47,
       "role": "melody"
     },
     {
-      "note": "E4",
+      "note": "F5",
+      "beat": 3.5,
+      "duration_beats": 0.47,
+      "role": "melody"
+    },
+    {
+      "note": "C5",
+      "beat": 4.5,
+      "duration_beats": 0.47,
+      "role": "melody"
+    },
+    {
+      "note": "G5",
+      "beat": 5,
+      "duration_beats": 0.47,
+      "role": "melody"
+    },
+    {
+      "note": "F5",
       "beat": 5.5,
-      "duration_beats": 0.445,
-      "role": "melody"
-    },
-    {
-      "note": "G4",
-      "beat": 6.0,
-      "duration_beats": 0.667,
-      "role": "melody"
-    },
-    {
-      "note": "E4",
-      "beat": 6.75,
-      "duration_beats": 0.223,
-      "role": "melody"
-    },
-    {
-      "note": "D4",
-      "beat": 7.0,
-      "duration_beats": 0.89,
-      "role": "melody"
-    },
-    {
-      "note": "F4",
-      "beat": 8.0,
-      "duration_beats": 0.667,
-      "role": "melody"
-    },
-    {
-      "note": "A4",
-      "beat": 8.75,
-      "duration_beats": 0.667,
+      "duration_beats": 0.47,
       "role": "melody"
     },
     {
       "note": "C5",
-      "beat": 9.5,
-      "duration_beats": 0.445,
+      "beat": 6.5,
+      "duration_beats": 0.47,
+      "role": "melody"
+    },
+    {
+      "note": "G5",
+      "beat": 7,
+      "duration_beats": 0.47,
+      "role": "melody"
+    },
+    {
+      "note": "F5",
+      "beat": 7.5,
+      "duration_beats": 0.47,
+      "role": "melody"
+    },
+    {
+      "note": "G4",
+      "beat": 8.5,
+      "duration_beats": 0.47,
+      "role": "melody"
+    },
+    {
+      "note": "F5",
+      "beat": 9,
+      "duration_beats": 0.47,
       "role": "melody"
     },
     {
       "note": "E5",
-      "beat": 10.0,
-      "duration_beats": 0.89,
-      "role": "melody"
-    },
-    {
-      "note": "D5",
-      "beat": 11.0,
-      "duration_beats": 0.89,
-      "role": "melody"
-    },
-    {
-      "note": "A4",
-      "beat": 12.0,
-      "duration_beats": 1.335,
-      "role": "melody"
-    },
-    {
-      "note": "F4",
-      "beat": 13.5,
-      "duration_beats": 0.445,
-      "role": "melody"
-    },
-    {
-      "note": "D4",
-      "beat": 14.0,
-      "duration_beats": 0.89,
-      "role": "melody"
-    },
-    {
-      "note": "E4",
-      "beat": 16.0,
-      "duration_beats": 0.667,
+      "beat": 9.5,
+      "duration_beats": 0.47,
       "role": "melody"
     },
     {
       "note": "G4",
-      "beat": 16.75,
-      "duration_beats": 0.667,
+      "beat": 10.5,
+      "duration_beats": 0.47,
+      "role": "melody"
+    },
+    {
+      "note": "F5",
+      "beat": 11,
+      "duration_beats": 0.47,
+      "role": "melody"
+    },
+    {
+      "note": "E5",
+      "beat": 11.5,
+      "duration_beats": 0.47,
+      "role": "melody"
+    },
+    {
+      "note": "G4",
+      "beat": 12.5,
+      "duration_beats": 0.47,
+      "role": "melody"
+    },
+    {
+      "note": "F5",
+      "beat": 13,
+      "duration_beats": 0.47,
+      "role": "melody"
+    },
+    {
+      "note": "E5",
+      "beat": 13.5,
+      "duration_beats": 0.47,
+      "role": "melody"
+    },
+    {
+      "note": "G4",
+      "beat": 14.5,
+      "duration_beats": 0.47,
+      "role": "melody"
+    },
+    {
+      "note": "F5",
+      "beat": 15,
+      "duration_beats": 0.47,
+      "role": "melody"
+    },
+    {
+      "note": "E5",
+      "beat": 15.5,
+      "duration_beats": 0.47,
       "role": "melody"
     },
     {
       "note": "C5",
       "beat": 17.5,
-      "duration_beats": 0.445,
-      "role": "melody"
-    },
-    {
-      "note": "B4",
-      "beat": 18.0,
-      "duration_beats": 0.89,
-      "role": "melody"
-    },
-    {
-      "note": "G4",
-      "beat": 19.0,
-      "duration_beats": 0.89,
-      "role": "melody"
-    },
-    {
-      "note": "A4",
-      "beat": 20.0,
-      "duration_beats": 0.89,
+      "duration_beats": 0.47,
       "role": "melody"
     },
     {
       "note": "C5",
-      "beat": 21.0,
-      "duration_beats": 0.445,
+      "beat": 18,
+      "duration_beats": 0.47,
+      "role": "melody"
+    },
+    {
+      "note": "C5",
+      "beat": 18.5,
+      "duration_beats": 0.47,
+      "role": "melody"
+    },
+    {
+      "note": "C5",
+      "beat": 19,
+      "duration_beats": 0.47,
+      "role": "melody"
+    },
+    {
+      "note": "E5",
+      "beat": 19.5,
+      "duration_beats": 0.47,
+      "role": "melody"
+    },
+    {
+      "note": "D5",
+      "beat": 20,
+      "duration_beats": 0.705,
+      "role": "melody"
+    },
+    {
+      "note": "C5",
+      "beat": 20.75,
+      "duration_beats": 0.235,
+      "role": "melody"
+    },
+    {
+      "note": "C5",
+      "beat": 21,
+      "duration_beats": 0.47,
       "role": "melody"
     },
     {
       "note": "E5",
       "beat": 21.5,
-      "duration_beats": 0.445,
+      "duration_beats": 0.47,
+      "role": "melody"
+    },
+    {
+      "note": "D5",
+      "beat": 22,
+      "duration_beats": 0.705,
       "role": "melody"
     },
     {
       "note": "C5",
-      "beat": 22.0,
-      "duration_beats": 1.335,
+      "beat": 22.75,
+      "duration_beats": 0.705,
       "role": "melody"
     },
     {
-      "note": "A4",
-      "beat": 24.0,
-      "duration_beats": 0.667,
+      "note": "E5",
+      "beat": 23.5,
+      "duration_beats": 0.47,
+      "role": "melody"
+    },
+    {
+      "note": "D5",
+      "beat": 24,
+      "duration_beats": 0.705,
       "role": "melody"
     },
     {
       "note": "C5",
       "beat": 24.75,
-      "duration_beats": 0.667,
+      "duration_beats": 0.705,
       "role": "melody"
     },
     {
-      "note": "E5",
+      "note": "C5",
       "beat": 25.5,
-      "duration_beats": 0.445,
-      "role": "melody"
-    },
-    {
-      "note": "F5",
-      "beat": 26.0,
-      "duration_beats": 0.89,
-      "role": "melody"
-    },
-    {
-      "note": "E5",
-      "beat": 27.0,
-      "duration_beats": 0.89,
+      "duration_beats": 0.47,
       "role": "melody"
     },
     {
       "note": "C5",
-      "beat": 28.0,
-      "duration_beats": 1.335,
-      "role": "melody"
-    },
-    {
-      "note": "A4",
-      "beat": 29.5,
-      "duration_beats": 0.445,
-      "role": "melody"
-    },
-    {
-      "note": "F4",
-      "beat": 30.0,
-      "duration_beats": 0.89,
+      "beat": 26,
+      "duration_beats": 0.47,
       "role": "melody"
     },
     {
       "note": "C5",
-      "beat": 32.0,
-      "duration_beats": 0.667,
-      "role": "melody"
-    },
-    {
-      "note": "A4",
-      "beat": 32.75,
-      "duration_beats": 0.445,
-      "role": "melody"
-    },
-    {
-      "note": "F4",
-      "beat": 33.25,
-      "duration_beats": 0.667,
-      "role": "melody"
-    },
-    {
-      "note": "A4",
-      "beat": 34.0,
-      "duration_beats": 0.445,
+      "beat": 26.5,
+      "duration_beats": 0.47,
       "role": "melody"
     },
     {
       "note": "C5",
-      "beat": 34.5,
-      "duration_beats": 1.335,
+      "beat": 27,
+      "duration_beats": 0.47,
       "role": "melody"
     },
     {
-      "note": "E5",
-      "beat": 36.0,
-      "duration_beats": 0.89,
-      "role": "melody"
-    },
-    {
-      "note": "G5",
-      "beat": 37.0,
-      "duration_beats": 0.445,
-      "role": "melody"
-    },
-    {
-      "note": "E5",
-      "beat": 37.5,
-      "duration_beats": 0.445,
-      "role": "melody"
-    },
-    {
-      "note": "D5",
-      "beat": 38.0,
-      "duration_beats": 0.89,
-      "role": "melody"
-    },
-    {
-      "note": "C5",
-      "beat": 39.0,
-      "duration_beats": 0.89,
-      "role": "melody"
-    },
-    {
-      "note": "A4",
-      "beat": 40.0,
-      "duration_beats": 0.667,
-      "role": "melody"
-    },
-    {
-      "note": "C5",
-      "beat": 40.75,
-      "duration_beats": 0.445,
-      "role": "melody"
-    },
-    {
-      "note": "E5",
-      "beat": 41.25,
-      "duration_beats": 0.667,
-      "role": "melody"
-    },
-    {
-      "note": "C5",
-      "beat": 42.0,
-      "duration_beats": 0.445,
-      "role": "melody"
-    },
-    {
-      "note": "A4",
-      "beat": 42.5,
-      "duration_beats": 1.335,
-      "role": "melody"
-    },
-    {
-      "note": "F4",
-      "beat": 44.0,
-      "duration_beats": 0.89,
-      "role": "melody"
-    },
-    {
-      "note": "A4",
-      "beat": 45.0,
-      "duration_beats": 0.445,
-      "role": "melody"
-    },
-    {
-      "note": "D5",
-      "beat": 45.5,
-      "duration_beats": 0.445,
-      "role": "melody"
-    },
-    {
-      "note": "F5",
-      "beat": 46.0,
-      "duration_beats": 0.89,
-      "role": "melody"
-    },
-    {
-      "note": "E5",
-      "beat": 48.0,
-      "duration_beats": 0.667,
-      "role": "melody"
-    },
-    {
-      "note": "D5",
-      "beat": 48.75,
-      "duration_beats": 0.667,
-      "role": "melody"
-    },
-    {
-      "note": "C5",
-      "beat": 49.5,
-      "duration_beats": 0.445,
+      "note": "B4",
+      "beat": 27.5,
+      "duration_beats": 0.47,
       "role": "melody"
     },
     {
       "note": "G4",
-      "beat": 50.0,
-      "duration_beats": 0.445,
+      "beat": 28,
+      "duration_beats": 0.705,
       "role": "melody"
     },
     {
       "note": "E4",
-      "beat": 50.5,
-      "duration_beats": 1.335,
-      "role": "melody"
-    },
-    {
-      "note": "A4",
-      "beat": 52.0,
-      "duration_beats": 0.667,
+      "beat": 28.75,
+      "duration_beats": 0.705,
       "role": "melody"
     },
     {
       "note": "C5",
-      "beat": 52.75,
-      "duration_beats": 0.667,
-      "role": "melody"
-    },
-    {
-      "note": "E5",
-      "beat": 53.5,
-      "duration_beats": 0.445,
-      "role": "melody"
-    },
-    {
-      "note": "G5",
-      "beat": 54.0,
-      "duration_beats": 0.89,
-      "role": "melody"
-    },
-    {
-      "note": "E5",
-      "beat": 55.0,
-      "duration_beats": 0.89,
-      "role": "melody"
-    },
-    {
-      "note": "F5",
-      "beat": 56.0,
-      "duration_beats": 0.89,
-      "role": "melody"
-    },
-    {
-      "note": "E5",
-      "beat": 57.0,
-      "duration_beats": 0.445,
-      "role": "melody"
-    },
-    {
-      "note": "C5",
-      "beat": 57.5,
-      "duration_beats": 0.445,
-      "role": "melody"
-    },
-    {
-      "note": "A4",
-      "beat": 58.0,
-      "duration_beats": 0.89,
+      "beat": 29.5,
+      "duration_beats": 0.47,
       "role": "melody"
     },
     {
       "note": "G4",
-      "beat": 59.0,
-      "duration_beats": 0.89,
+      "beat": 30,
+      "duration_beats": 0.705,
       "role": "melody"
     },
     {
-      "note": "F4",
-      "beat": 60.0,
-      "duration_beats": 0.89,
-      "role": "melody"
-    },
-    {
-      "note": "G4",
-      "beat": 61.0,
-      "duration_beats": 0.445,
-      "role": "melody"
-    },
-    {
-      "note": "A4",
-      "beat": 61.5,
-      "duration_beats": 0.445,
+      "note": "E4",
+      "beat": 30.75,
+      "duration_beats": 0.705,
       "role": "melody"
     },
     {
       "note": "C5",
-      "beat": 62.0,
-      "duration_beats": 1.78,
+      "beat": 31.5,
+      "duration_beats": 0.47,
+      "role": "melody"
+    },
+    {
+      "note": "G4",
+      "beat": 32,
+      "duration_beats": 0.705,
+      "role": "melody"
+    },
+    {
+      "note": "E4",
+      "beat": 32.75,
+      "duration_beats": 0.705,
+      "role": "melody"
+    },
+    {
+      "note": "C5",
+      "beat": 33.5,
+      "duration_beats": 0.47,
+      "role": "melody"
+    },
+    {
+      "note": "G4",
+      "beat": 34,
+      "duration_beats": 0.705,
+      "role": "melody"
+    },
+    {
+      "note": "E4",
+      "beat": 34.75,
+      "duration_beats": 1.175,
       "role": "melody"
     }
   ]
