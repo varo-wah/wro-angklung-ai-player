@@ -829,6 +829,12 @@
 
 .studio-search:focus-within {
   border-color: var(--focus);
+  outline: 1px solid var(--focus);
+  outline-offset: 0;
+}
+
+.studio-search input:focus-visible {
+  outline: none;
 }
 
 .studio-search input {
