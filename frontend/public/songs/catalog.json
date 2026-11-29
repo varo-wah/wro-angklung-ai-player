@@ -1181,5 +1181,27 @@
     "melody_register": "upper_physical",
     "melody_target_range": "C5-C6",
     "path": "/songs/arrangements/balonku_ada_lima.json"
+  },
+  {
+    "id": "dtmf_angklung_variation",
+    "title": "DtMF (Angklung Variation)",
+    "aliases": [
+      "DtMF",
+      "Bad Bunny DtMF",
+      "Debí Tirar Más Fotos",
+      "Debi Tirar Mas Fotos"
+    ],
+    "category": "pop",
+    "difficulty": "easy",
+    "arrangement_status": "software_validated_needs_listening_review",
+    "playable": true,
+    "demo_safe": false,
+    "has_validated_notes": true,
+    "physical_rack_map": "G3-C6",
+    "active": true,
+    "visible_in_guest": true,
+    "priority": "medium",
+    "reason": "Original 16-bar angklung variation on the intro harmony of Bad Bunny’s DtMF.",
+    "path": "/songs/arrangements/dtmf_angklung_variation.json"
   }
 ]
