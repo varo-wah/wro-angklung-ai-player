@@ -28,6 +28,7 @@ export async function loadSongArrangement(catalogEntry: SongCatalogEntry): Promi
 
   return {
     id: catalogEntry.id,
+    speakerMelody: arrangement.speaker_melody?.map(note => toTimedNote(note, tempoBpm)),
     playback_policy: arrangement.playback_policy === "authored" ? "authored" : undefined,
     performance_profile: SONG_PERFORMANCE_PROFILES[catalogEntry.id],
     title: catalogEntry.title,

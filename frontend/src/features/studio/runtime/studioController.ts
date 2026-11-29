@@ -285,7 +285,9 @@ export class StudioController {
               void robot.sendNote(note).catch(error => { if (current()) this.failPlayback(error); });
               return;
             }
-            this.ports.audio.playNote(command.note, command.duration_seconds, command.strength * this.snapshot.preferences.volume / 100);
+            const level = command.strength * this.snapshot.preferences.volume / 100;
+            if (track) this.ports.audio.playNote(command.note, command.duration_seconds, level, "bamboo");
+            else this.ports.audio.playNote(command.note, command.duration_seconds, level);
           } catch (error) {
             this.failPlayback(error);
           }

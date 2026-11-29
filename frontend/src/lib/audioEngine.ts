@@ -27,6 +27,7 @@ export class AudioEngine {
   }
 
   private context: AudioContext | null = null;
+  private bambooWave: PeriodicWave | null = null;
   private toneCache = new Map<string, string>();
   private useHtmlAudioFallback = false;
   private activeOscillators = new Set<OscillatorNode>();
@@ -101,7 +102,7 @@ export class AudioEngine {
     }
   }
 
-  playNote(note: string, durationSeconds: number, strength: number) {
+  playNote(note: string, durationSeconds: number, strength: number, voice?: "bamboo") {
     if (this.muted) return;
     if (!Number.isFinite(durationSeconds) || durationSeconds <= 0 || !Number.isFinite(strength)) return;
     this.noteVoices.get(note)?.();
@@ -117,6 +118,10 @@ export class AudioEngine {
     }
 
     const context = this.getContext();
+    if (voice === "bamboo") {
+      this.playBambooLead(context, note, frequency, toneDuration, level);
+      return;
+    }
     const now = context.currentTime;
     const oscillator = context.createOscillator();
     const gain = context.createGain();
@@ -139,6 +144,50 @@ export class AudioEngine {
     }, { once: true });
     oscillator.start(now);
     oscillator.stop(now + toneDuration);
+  }
+
+  private playBambooLead(context: AudioContext, note: string, frequency: number, duration: number, level: number): void {
+    const body = context.createOscillator();
+    const octave = context.createOscillator();
+    if (!this.bambooWave) {
+      // A hollow fundamental with a little third harmonic and very little high end.
+      this.bambooWave = context.createPeriodicWave(new Float32Array(5), Float32Array.of(0, 1, 0.09, 0.17, 0.025));
+    }
+    body.setPeriodicWave(this.bambooWave);
+    body.frequency.value = frequency;
+    octave.type = "sine";
+    // A slightly detuned octave tube adds motion without bending the melody pitch.
+    octave.frequency.value = frequency * 2 * 2 ** (3 / 1200);
+    const bodyGain = context.createGain(), octaveGain = context.createGain();
+    const count = Math.max(4, Math.ceil(duration * 160) + 1);
+    const bodyCurve = new Float32Array(count), octaveCurve = new Float32Array(count);
+    for (let i = 0; i < count; i++) {
+      const t = i * duration / (count - 1);
+      const edge = Math.max(0, Math.min(1, t / Math.min(0.038, duration / 4), (duration - t) / Math.min(0.075, duration / 3)));
+      const fade = edge * edge * (3 - 2 * edge);
+      // Uneven shakes colour the upper tube while the body carries a continuous note.
+      const shake = Math.sin(2 * Math.PI * 6.1 * t + 0.36 * Math.sin(2 * Math.PI * 1.7 * t));
+      bodyCurve[i] = level * fade * (0.88 + 0.05 * shake);
+      octaveCurve[i] = level * fade * (0.21 + 0.13 * Math.exp(-5 * t) + 0.07 * shake);
+    }
+    const now = context.currentTime;
+    bodyGain.gain.setValueCurveAtTime(bodyCurve, now, duration);
+    octaveGain.gain.setValueCurveAtTime(octaveCurve, now, duration);
+    const stop = () => { body.stop(); octave.stop(); };
+    this.noteVoices.set(note, stop);
+    for (const [source, gain] of [[body, bodyGain], [octave, octaveGain]] as const) {
+      source.connect(gain);
+      gain.connect(context.destination);
+      this.activeOscillators.add(source);
+      source.onended = () => {
+        this.activeOscillators.delete(source);
+        if (this.noteVoices.get(note) === stop) this.noteVoices.delete(note);
+        source.disconnect();
+        gain.disconnect();
+      };
+      source.start(now);
+      source.stop(now + duration);
+    }
   }
 
   playBackingNote(note: string, duration: number, strength: number): void {
@@ -197,6 +246,7 @@ export class AudioEngine {
   private getContext(AudioContextClass = window.AudioContext ?? window.webkitAudioContext): AudioContext {
     if (this.context?.state === "closed") {
       this.context = null;
+      this.bambooWave = null;
     }
 
     if (!this.context) {

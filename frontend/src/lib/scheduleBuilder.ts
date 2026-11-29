@@ -18,9 +18,10 @@ export function buildScheduleFromBuiltInSong(song: LoadedSong, settings: Arrange
   const profile = song.category === "hardware_trial" ? undefined : song.performance_profile;
   const baseTempo = profile?.tempo_bpm ?? song.tempo_bpm;
   const scale = song.category === "hardware_trial" ? 1 : songTimeScale(song, effectiveSettings.tempo);
+  const instrumentalLead = effectiveSettings.speakerBacking ? song.speakerMelody : undefined;
   const selectedNotes = song.category === "hardware_trial" || (effectiveSettings.mode === "harmony" && !effectiveSettings.speakerBacking)
     ? song.notes
-    : song.notes.filter(note => !["accompaniment", "support"].includes(note.role ?? ""));
+    : instrumentalLead ?? song.notes.filter(note => !["accompaniment", "support"].includes(note.role ?? ""));
   const notes = scaleNotes(selectedNotes, scale);
   const commands = buildCommands(notes, effectiveSettings);
   if (profile) applyReleaseGaps(commands, profile.release_seconds, profile.repeat_gap_seconds);
@@ -35,7 +36,7 @@ export function buildScheduleFromBuiltInSong(song: LoadedSong, settings: Arrange
         if (song.playback_policy !== "authored") {
           command.strength = Math.max(command.strength, clampStrength(effectiveSettings.strength * 1.5));
         }
-      } else if (note) {
+      } else if (note && !instrumentalLead) {
         // Shorten the existing hold; never restore/extend it into a written rest.
         const nextMelody = melodyCommands.find(next => next.start_time_seconds > command.start_time_seconds);
         const interval = nextMelody ? nextMelody.start_time_seconds - command.start_time_seconds : Infinity;

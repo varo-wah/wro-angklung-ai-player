@@ -30,8 +30,8 @@ export function createBrowserPorts(): StudioPorts {
         browserAudio.setMuted(muted);
         return browserAudio.ensureReady();
       },
-      playNote: (note, duration, strength) => {
-        if (audioOwner === owner) browserAudio.playNote(note, duration, strength);
+      playNote: (note, duration, strength, voice) => {
+        if (audioOwner === owner) browserAudio.playNote(note, duration, strength, voice);
       },
       prepareInstrumental: async path => {
         const start = await browserAudio.prepareInstrumental(path);

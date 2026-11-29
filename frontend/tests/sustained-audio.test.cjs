@@ -97,3 +97,50 @@ test('decoded instrumental retries errors, reuses one tempo and stops the correc
   await audio.prepareInstrumental('slower.m4a');
   assert.deepEqual(requests, ['normal.m4a', 'normal.m4a', 'slower.m4a']);
 });
+
+test('bamboo lead sustains two shaped tube resonances and cancels both on retrigger or mute', () => {
+  const voices = [], curves = [], waves = [];
+  class Context {
+    currentTime = 10;
+    destination = {};
+    createPeriodicWave(real, imaginary) {
+      waves.push(Array.from(imaginary));
+      return {};
+    }
+    createOscillator() {
+      const voice = {
+        frequency: {}, stops: [],
+        setPeriodicWave(wave) { this.wave = wave; },
+        connect() {}, disconnect() {}, start() {}, stop(at) { this.stops.push(at); },
+      };
+      voices.push(voice);
+      return voice;
+    }
+    createGain() {
+      return {gain: {setValueCurveAtTime(curve) { curves.push(curve); }}, connect() {}, disconnect() {}};
+    }
+  }
+  const { AudioEngine } = load('src/lib/audioEngine.ts', {window: {AudioContext: Context}});
+  const audio = new AudioEngine();
+  audio.playNote('A4', 1, .7, 'bamboo');
+  assert.equal(voices[0].frequency.value, 440);
+  assert.ok(voices[1].frequency.value > 880 && voices[1].frequency.value < 883);
+  assert.equal(waves.length, 1);
+  assert.equal(waves[0].length, 5);
+  assert.ok(waves[0][1] > 5 * waves[0][3]);
+  for (const curve of curves) {
+    assert.equal(curve[0], 0);
+    assert.equal(curve.at(-1), 0);
+    assert.ok(Math.min(...curve.slice(16, -16)) > .01);
+  }
+  assert.ok(curves[0][1] < curves[0][12] / 4, 'soft onset');
+  assert.ok(curves[1][10] > curves[1][90], 'octave bloom settles');
+  assert.deepEqual(voices.map(voice => voice.stops[0]), [11,11]);
+  audio.playNote('A4', .2, .7, 'bamboo');
+  assert.equal(waves.length, 1);
+  assert.deepEqual(voices.slice(0, 2).map(voice => voice.stops.at(-1)), [undefined,undefined]);
+  audio.setMuted(true);
+  assert.deepEqual(voices.slice(2).map(voice => voice.stops.at(-1)), [undefined,undefined]);
+  audio.playNote('C5', 1, .7, 'bamboo');
+  assert.equal(voices.length, 4);
+});

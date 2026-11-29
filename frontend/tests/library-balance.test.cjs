@@ -42,7 +42,7 @@ test('original rack arrangement matches the pre-balance snapshot', () => {
   const crypto = require('node:crypto');
   const hashes = require('./library-balance-baseline.json');
   const strip = x => Array.isArray(x) ? x.map(strip) : x && typeof x === 'object'
-    ? Object.fromEntries(Object.keys(x).filter(k => k !== 'playback_strength_multiplier' && k !== 'speaker_melody_note').sort().map(k => [k, strip(x[k])])) : x;
+    ? Object.fromEntries(Object.keys(x).filter(k => k !== 'playback_strength_multiplier' && k !== 'speaker_melody_note' && k !== 'speaker_melody').sort().map(k => [k, strip(x[k])])) : x;
   for (const [name, hash] of Object.entries(hashes)) {
     const data = JSON.parse(fs.readFileSync(path.join(root, name)));
     assert.equal(crypto.createHash('sha256').update(JSON.stringify(strip(data))).digest('hex'), hash, name);

@@ -52,6 +52,8 @@ export type ArrangementTrack = {
 };
 
 export type AngklungArrangement = {
+  /** Lead part arranged for performance with the instrumental. */
+  speaker_melody?: ArrangementNote[];
   /** Curated songs retain their section dynamics and articulation. */
   playback_policy?: "authored";
   format_version?: string;
@@ -96,6 +98,7 @@ export type SongNote = {
 };
 
 export type LoadedSong = {
+  speakerMelody?: SongNote[];
   playback_policy?: "authored";
   performance_profile?: SongPerformanceProfile;
   id: string;

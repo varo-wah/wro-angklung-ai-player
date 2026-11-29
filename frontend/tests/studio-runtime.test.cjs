@@ -886,12 +886,16 @@ test('Viva instrumental matches play, pause, seek, tempo and queue with a melody
   const starts = [], levels = [];
   h.ports.audio.prepareInstrumental = async path => (offset, volume) => starts.push({path, offset, volume});
   h.ports.audio.setInstrumentalLevel = level => levels.push(level);
+  const voices = [];
+  h.ports.audio.playNote = (...args) => voices.push(args[3]);
   await h.controller.initialize();
   h.controller.setSpeakerBacking(true);
   h.controller.setMode('harmony');
   await h.controller.play();
   assert.deepEqual(starts, [{path:'/songs/backing/viva_la_vida.m4a', offset:0, volume:.18}]);
   assert.equal(h.playback[0].speakerNotes.length, 0);
+  h.playback[0].callbacks.onCommand(h.playback[0].schedule.commands[0]);
+  assert.equal(voices.at(-1), 'bamboo');
   assert.deepEqual(Array.from(h.playback[0].schedule.commands, c => c.note), ['G4','A4']);
   h.controller.setVolume(50);
   assert.equal(levels.at(-1), .09);
@@ -914,6 +918,8 @@ test('Viva instrumental matches play, pause, seek, tempo and queue with a melody
   await h.controller.playSong('viva_la_vida');
   assert.equal(starts.length, 3);
   assert.ok(h.playback.at(-1).schedule.commands.some(c => c.note === 'G3'));
+  h.playback.at(-1).callbacks.onCommand(h.playback.at(-1).schedule.commands[0]);
+  assert.equal(voices.at(-1), undefined);
   h.controller.dispose();
 });
 
