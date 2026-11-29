@@ -2,9 +2,9 @@
 
 Upload `mega_full_18_note_web_serial/mega_full_18_note_web_serial.ino` to an Arduino Mega 2560. This is the canonical sketch for the supplied September 6 mapping. Older sketches and their calibration are retained for history. ESP32, Wi-Fi and Bluetooth are NOT part of this USB setup.
 
-**Physical blocker:** pin 42 is shared by G5 IN2 and C6 IN1. C6 PWM necessarily drives G5's direction input; independent one-direction operation is impossible with that shared wire. The exact supplied map is preserved. Verify and resolve the actual wiring before powered full-rack playback; a software test cannot certify it.
+The Studio firmware drives G5 (motor 15) on D40 and C6 (motor 18) on D43. The rack direction check passed with these outputs.
 
-| Channel | Note | Physical number | IN1 PWM | IN2 LOW |
+| Channel | Note | Physical number | IN1 | IN2 |
 | ---: | --- | ---: | ---: | ---: |
 | 0 | G3 | 5 | 6 | 7 |
 | 1 | A3 | 6 | 8 | 9 |
@@ -20,12 +20,12 @@ Upload `mega_full_18_note_web_serial/mega_full_18_note_web_serial.ino` to an Ard
 | 11 | D5 | 2 | 22 | 23 |
 | 12 | E5 | 3 | 36 | 37 |
 | 13 | F5 | 4 | 34 | 35 |
-| 14 | G5 | 5 | 41 | 42 |
+| 14 | G5 | 5 | 40 | 41 |
 | 15 | A5 | 6 | 38 | 39 |
 | 16 | B5 | 7 | 44 | 45 |
 | 17 | C6 | 1 | 42 | 43 |
 
-Software PWM period is 1000 µs. Each channel uses the calibrated power table and a 550 ms manual TEST pulse. Website duration is authoritative up to the current 5000 ms physical cap. Strength 1000 uses 100% of that channel's calibrated power ceiling; strength 500 uses 50%. Different channels can overlap in software and same-channel NOTE retriggers its timer. The pin-42 conflict remains an electrical limitation.
+Software PWM period is 1000 µs. Each channel uses the calibrated power table and a 550 ms manual TEST pulse. Website duration is authoritative up to the current 5000 ms physical cap. Strength 1000 uses 100% of that channel's calibrated power ceiling; strength 500 uses 50%. Different channels can overlap in software and same-channel NOTE retriggers its timer.
 
 ## Protocol and stops
 
@@ -60,7 +60,7 @@ npm run dev
 4. Open `http://localhost:3000/control` in desktop Chrome or Edge on the Mac. Localhost is a secure context; Safari is unsupported. Use the port printed by Next.js if 3000 is occupied.
 5. Select an existing song, click Generate, then Connect Arduino and choose the Mega USB port. Connection alone must not move motors. ACTIVE confirms protocol mode, not physical wiring or the installed sketch's channel count.
 6. With actuator power off, click Play + Arduino. The browser owns timing and sends NOTE commands alongside the simulator/audio. Verify Pause, Stop and completion send ALL_OFF; E-Stop sends ALL_OFF then DISARM; disconnect sends ALL_OFF then DISARM before closing.
-7. Powered testing remains pending the pin-42 resolution and individual channel verification. After wiring is verified, begin with one conservative manual NOTE and an accessible physical power cutoff before attempting songs.
+7. Check individual motor direction in Studio Manual notes after rewiring the rack.
 
 ## Software verification
 

@@ -46,12 +46,19 @@ const int FORTE_EEPROM_BASE = 64;
 
 const uint8_t IN1_PINS[CHANNEL_COUNT] = {
   6, 8, 2, 4, 28, 26, 32, 30, 12,
-  10, 24, 22, 36, 34, 41, 38, 44, 42
+  10, 24, 22, 36, 34, 40, 38, 44, 42
 };
 
 const uint8_t IN2_PINS[CHANNEL_COUNT] = {
   7, 9, 3, 5, 29, 27, 33, 31, 14,
-  11, 25, 23, 37, 35, 42, 39, 45, 43
+  11, 25, 23, 37, 35, 41, 39, 45, 43
+};
+
+// Studio motors are numbered 1–18 in ascending pitch order.
+const bool REVERSE_DRIVE[CHANNEL_COUNT] = {
+  true, true, true, true, false, false,    // 1–6
+  false, false, false, false, false, false, // 7–12
+  true, false, false, false, true, true     // 13–18; motor 15 now drives D40 in place of D41
 };
 
 const char NOTE_LABELS[CHANNEL_COUNT][3] = {
@@ -524,7 +531,7 @@ void updateSoftwarePwm() {
       motor.outputHigh
     ) {
       digitalWrite(
-        IN1_PINS[channel],
+        REVERSE_DRIVE[channel] ? IN2_PINS[channel] : IN1_PINS[channel],
         shouldBeHigh
           ? HIGH
           : LOW

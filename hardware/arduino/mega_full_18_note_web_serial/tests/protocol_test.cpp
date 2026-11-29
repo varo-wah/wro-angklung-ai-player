@@ -16,12 +16,32 @@ void off() {
     assert(fakePinValues[IN2_PINS[i]] == LOW);
   }
 }
+void checkMotorDirection() {
+  const uint8_t expectedDrivePin[] = {
+    7, 9, 3, 5, 28, 26, 32, 30, 12, 10, 24, 22, 37, 34, 40, 38, 45, 43
+  };
+  for (int ch = 0; ch < CHANNEL_COUNT; ++ch) {
+    fakeMicros = 0;
+    beginPulse(ch, 300, 200);
+    updateSoftwarePwm();
+    for (int pin = 0; pin < 64; ++pin)
+      assert(fakePinValues[pin] == (pin == expectedDrivePin[ch] ? HIGH : LOW));
+    fakeMicros = 300;
+    updateSoftwarePwm();
+    assert(fakePinValues[expectedDrivePin[ch]] == LOW);
+    stopMotor(ch);
+    off();
+  }
+  fakeMicros = 0;
+}
+
 int main() {
   setup(); assert(!armed); off();
   send("HELLO,1"); assert(Serial.output == "READY,1,ACTIVE\n"); assert(!armed);
   send("HELLO,2"); assert(Serial.output == "ERROR,PROTOCOL_VERSION\n");
   send("NOTE,0,300,1000"); assert(Serial.output == "ERROR,NOT_ARMED\n"); off();
   send("ARM"); assert(armed); off();
+  checkMotorDirection();
   const uint8_t expectedPower[18] = {30,28,30,30,30,30,25,30,25,30,30,25,25,25,55,35,22,25};
   for (int i=0; i<18; ++i) {
     assert(motorPowerPercent[i] == expectedPower[i]); assert(motorPulseMs[i] == 550);
@@ -39,8 +59,8 @@ int main() {
   send("NOTE,0,300,500"); send("NOTE,1,200,1000");
   assert(motors[0].active && motors[1].active);
   assert(motors[0].dutyPermille == 225);
-  updateSoftwarePwm(); assert(fakePinValues[6] == HIGH);
-  fakeMicros=225; updateSoftwarePwm(); assert(fakePinValues[6] == LOW);
+  updateSoftwarePwm(); assert(fakePinValues[7] == HIGH);
+  fakeMicros=225; updateSoftwarePwm(); assert(fakePinValues[7] == LOW);
   fakeMillis=100; send("NOTE,0,550,1000"); assert(motors[0].pulseEndMs == 650);
   fakeMillis=200; updateMotorPulseExpiry(); assert(!motors[1].active && motors[0].active);
   fakeMillis=650; updateMotorPulseExpiry(); off();
@@ -68,5 +88,5 @@ int main() {
     send(bad); assert(Serial.output.find("ERROR,") == 0); off();
   }
   send("MANUAL,0,100"); send("DISARM"); off();
-  std::cout << "USB firmware host tests passed (physical pin conflict unverified)\n";
+  std::cout << "USB firmware host tests passed\n";
 }

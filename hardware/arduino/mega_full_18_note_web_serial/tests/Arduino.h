@@ -46,6 +46,7 @@ struct FakeSerial {
   void print(long value) { output += std::to_string(value); }
   void print(unsigned long value) { output += std::to_string(value); }
 
+  void println() { output += "\n"; }
   template <typename T>
   void println(T value) {
     print(value);

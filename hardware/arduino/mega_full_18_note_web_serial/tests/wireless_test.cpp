@@ -9,8 +9,8 @@ void run(FakeSerial &port, const char *line) {
 int main() {
   setup();
   assert(!armed && owner == OWNER_NONE && Serial1.output.empty());
-  const uint8_t in1[] = {6,8,2,4,28,26,32,30,12,10,24,22,36,34,41,38,44,42};
-  const uint8_t in2[] = {7,9,3,5,29,27,33,31,14,11,25,23,37,35,42,39,45,43};
+  const uint8_t in1[] = {6,8,2,4,28,26,32,30,12,10,24,22,36,34,40,38,44,42};
+  const uint8_t in2[] = {7,9,3,5,29,27,33,31,14,11,25,23,37,35,41,39,45,43};
   assert(memcmp(in1, IN1_PINS, 18) == 0 && memcmp(in2, IN2_PINS, 18) == 0);
   Serial.output.clear();
   run(Serial1, "HELLO,1"); assert(Serial1.output == "READY,1,ACTIVE\n" && Serial.output.empty());
