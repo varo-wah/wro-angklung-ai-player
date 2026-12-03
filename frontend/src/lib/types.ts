@@ -1,5 +1,7 @@
 export type ActuatorCommand = {
   command_id: string;
+  /** Scored melody hold for human players, before motor release gaps. */
+  cue_duration_seconds?: number;
   start_time_seconds: number;
   note: string;
   instrument_id: string;

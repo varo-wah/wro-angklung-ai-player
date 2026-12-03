@@ -31,6 +31,7 @@ export function buildScheduleFromBuiltInSong(song: LoadedSong, settings: Arrange
     const melodyCommands = commands.filter(command => !["accompaniment", "support"].includes(byId.get(command.command_id)?.role ?? ""));
     for (const command of commands) {
       const note = byId.get(command.command_id);
+      if (note && (song.category === "simple_tune" || song.id === "balonku_ada_lima") && !["accompaniment", "support"].includes(note.role ?? "")) command.cue_duration_seconds = note.duration;
       if (note && ["accompaniment", "support"].includes(note.role ?? "")) {
         command.duration_seconds = Math.min(command.duration_seconds, 0.18);
         if (song.playback_policy !== "authored") {

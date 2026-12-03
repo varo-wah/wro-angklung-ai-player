@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type CSSProperties } from "react";
+import { PlayAlong } from "./PlayAlong";
 import Link from "next/link";
 import { SONG_LIBRARY_GROUPS, songLibraryGroup, songLibraryGroupLabel } from "@/lib/songLibraryGroups";
 import { VIVA_INSTRUMENTAL_ID } from "../../lib/speakerPart";
@@ -11,6 +12,7 @@ import { QueueResizeHandle } from "./QueueResizeHandle";
 
 export function StudioPerformance() {
   const { snapshot: s, actions: a, robotMode, outputLabel, devices } = useStudio();
+  const [join, setJoin] = useState(false);
   const [query, setQuery] = useState("");
   const [collection, setCollection] = useState("all");
   const [group, setGroup] = useState("all");
@@ -48,11 +50,13 @@ export function StudioPerformance() {
               <div className="performance-current-actions">
                 <button className="performance-primary" disabled={!canPlay || s.playback === "starting"}
                   onClick={() => playing ? a.pause() : void a.play()}><Icon name={playing ? "pause" : "play"} size={18} />{playing ? "Pause" : s.playback === "starting" ? "Starting…" : robotMode ? "Play on angklung" : "Play preview"}</button>
+                {(selected?.category === "simple_tune" || selected?.id === "balonku_ada_lima") && <button className="performance-secondary" aria-pressed={join} onClick={() => setJoin(!join)}>Play along</button>}
                 <button className="performance-secondary" disabled={!s.schedule} onClick={a.stop}><Icon name="stop" size={15} /> Stop</button>
               </div>
             </div>
           </section>
 
+          {join && (selected?.category === "simple_tune" || selected?.id === "balonku_ada_lima") && s.schedule && <PlayAlong schedule={s.schedule} seconds={s.positionSeconds} playback={s.playback}/>}
           <section className="performance-library" aria-label="Performance library">
             <div className="performance-section-heading"><h2>Your library <span>{s.catalog.length}</span></h2><span>Pick a song. Build your queue.</span></div>
             <div className="performance-library-tools">
