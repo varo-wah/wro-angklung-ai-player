@@ -235,3 +235,30 @@
 .studio-row-number:has(.record-cover) { height:28px; }
 .studio-mini-art:has(.record-cover) { padding:0; overflow:hidden; }
 @media (max-width:680px) { .performance-art:has(.display-cover) { width:54px; align-self:flex-start; } }
+
+.studio-sidebar-output {
+  display: inline-flex;
+  align-items: stretch;
+  flex: none;
+  margin: 20px 0;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.studio-sidebar-output button {
+  flex: 1;
+  min-height: 38px;
+  padding: 4px 8px;
+  border-radius: 7px;
+  color: var(--muted);
+  font-size: .86rem;
+}
+.studio-sidebar-output button[aria-pressed=true] {
+  color: var(--selected-ink);
+  background: var(--selected);
+  font-weight: 650;
+}
+@media (max-width: 680px) {
+  .studio-sidebar-output { margin: 0 0 0 auto; }
+}

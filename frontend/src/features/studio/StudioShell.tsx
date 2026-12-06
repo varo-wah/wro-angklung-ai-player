@@ -184,11 +184,11 @@ export function StudioShell({ children }: { children: ReactNode }) {
             angklobot<span className="studio-brand-caption">STUDIO</span>
           </span>
         </Link>
-        <div className="studio-workspace">
-          <span className="studio-avatar">A</span>
-          <div>
-            Performance workspace<small>Studio · Version 2</small>
-          </div>
+        <div className="studio-sidebar-output" role="group" aria-label="Playback output">
+          <button type="button" aria-label="Mac computer audio" aria-pressed={!robotMode}
+            onClick={() => { if (robotMode) toggleOutput(); }}>Mac</button>
+          <button type="button" aria-label="Angklung robot" aria-pressed={robotMode}
+            onClick={() => { if (!robotMode) toggleOutput(); }}>Angklung</button>
         </div>
         <span className="studio-nav-label">WORKSPACE</span>
         <nav aria-label="Studio navigation">
