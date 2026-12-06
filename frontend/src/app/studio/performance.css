@@ -169,5 +169,5 @@
 .join-panel{display:grid;grid-template-columns:2fr 1fr;gap:16px;padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
 .join-sign{display:flex;align-items:flex-start;flex-direction:column;gap:6px;min-width:0}
 .join-sign span{font-weight:600;color:var(--muted)}.join-sign strong{font-size:clamp(1.3rem,3vw,3rem)}
-.join-sign [role="img"]{background-image:url('/conductor-hand-signs.png');background-size:226.54321% 549.49495%;width:min(100%,340px);aspect-ratio:162/99;border-radius:8px}
+.join-sign [role="img"]{background-image:url('/conductor-hand-illustrations.png');background-size:400% 200%;background-repeat:no-repeat;width:min(100%,30vh,300px);aspect-ratio:1}
 .join-sign + .join-sign [role="img"]{max-width:150px}.performance-current-actions{flex-wrap:wrap}

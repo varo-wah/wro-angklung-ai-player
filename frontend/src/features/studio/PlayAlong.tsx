@@ -6,11 +6,9 @@ const names = ["Do", "Re", "Mi", "Fa", "Sol", "La", "Si", "Do tinggi"];
 function Sign({ pitch, label }: { pitch?: string; label: string }) {
   // C4 is middle Do; the rack also has C5 and C6. Print the exact octave for the player.
   const index = pitch?.startsWith("C") && Number(pitch.slice(1)) > 4 ? 7 : "CDEFGAB".indexOf(pitch?.[0] ?? "?");
-  const x = index % 2 ? 185 : 14;
-  const y = [7, 139, 274, 407][Math.floor(index / 2)];
   return <div className="join-sign"><span>{label}</span>
     {index >= 0 && <><div role="img" aria-label={names[index] + " hand sign"} style={{
-      backgroundPosition: (100*x/205) + "% " + (100*y/445) + "%"
+      backgroundPosition: `${(index % 4) * 100 / 3}% ${Math.floor(index / 4) * 100}%`
     }}/><strong>{names[index]}</strong><small>{pitch}</small></>}
   </div>;
 }
