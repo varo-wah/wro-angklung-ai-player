@@ -15,9 +15,9 @@ function hasHandSigns(song?: { id: string; category?: string }) {
   return song?.category === "simple_tune" || song?.id === "balonku_ada_lima";
 }
 
-export function StudioPerformance() {
+export function StudioPerformance({ playAlong = false }: { playAlong?: boolean }) {
   const { snapshot: s, actions: a, robotMode, outputLabel, devices } = useStudio();
-  const [join, setJoin] = useState(false);
+  const [join, setJoin] = useState(playAlong);
   const [query, setQuery] = useState("");
   const [collection, setCollection] = useState("all");
   const [group, setGroup] = useState("all");
@@ -27,11 +27,11 @@ export function StudioPerformance() {
   const playing = s.playback === "playing";
   const canPlay = s.songStatus === "ready" && !!s.schedule && !s.validationErrors.length;
   const upcoming = s.queue.slice(s.queueIndex + 1);
+  const library = playAlong ? s.catalog.filter(hasHandSigns) : s.catalog;
   const categories = SONG_LIBRARY_GROUPS.filter((category) => category.id !== "hardware"
-    && s.catalog.some((song) => songLibraryGroup(song) === category.id));
-  const songs = s.catalog.filter((song) => {
+    && library.some((song) => songLibraryGroup(song) === category.id));
+  const songs = library.filter((song) => {
     const included = collection === "all"
-      || (collection === "join" && hasHandSigns(song))
       || (collection === "favorites" && s.preferences.favoriteIds.includes(song.id))
       || (collection === "recent" && s.preferences.recentIds.includes(song.id));
     return included && (group === "all" || songLibraryGroup(song) === group)
@@ -42,7 +42,7 @@ export function StudioPerformance() {
   return (
     <div className="performance-workspace">
       <div className="performance-heading">
-        <h1>Performance studio</h1>
+        <h1>{playAlong ? "Play Along" : "Performance studio"}</h1>
         <Link className="performance-connect" href="/studio/device"><Icon name="phone" size={17} /> Robot &amp; phone connection <Icon name="arrow" size={16} /></Link>
       </div>
       <div className="performance-columns" style={{ "--queue-width": `${queueDraft ?? s.preferences.queueWidth}px` } as CSSProperties}>
@@ -65,7 +65,7 @@ export function StudioPerformance() {
 
           {join && hasHandSigns(selected) && s.schedule && <PlayAlong schedule={s.schedule} seconds={s.positionSeconds} playback={s.playback}/>}
           <section className="performance-library" aria-label="Performance library">
-            <div className="performance-section-heading"><h2>Your library <span>{s.catalog.length}</span></h2></div>
+            <div className="performance-section-heading"><h2>{playAlong ? "Play-along songs" : "Your library"} <span>{library.length}</span></h2></div>
             <div className="performance-library-tools">
               <label className="studio-search"><Icon name="search" size={19} /><input aria-label="Search performance library" placeholder="Search songs…" value={query} onChange={(event) => setQuery(event.target.value)} /></label>
               <select aria-label="Filter collection" value={group} onChange={(event) => setGroup(event.target.value)}>
@@ -73,7 +73,7 @@ export function StudioPerformance() {
               </select>
             </div>
             <div className="performance-library-tabs" aria-label="Library view">
-              {[["all", "All songs"], ["join", "Play along"], ["favorites", "Favourites"], ["recent", "Recently played"]].map(([value, label]) =>
+              {[["all", "All songs"], ["favorites", "Favourites"], ["recent", "Recently played"]].map(([value, label]) =>
                 <button key={value} aria-pressed={collection === value} onClick={() => setCollection(value)}>{label}</button>)}
               <span>{songs.length} {songs.length === 1 ? "song" : "songs"}</span>
             </div>

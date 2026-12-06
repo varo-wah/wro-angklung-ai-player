@@ -1,1 +1,5 @@
-export { StudioPerformance as default } from "@/features/studio/StudioPerformance";
+import { StudioPerformance } from "@/features/studio/StudioPerformance";
+
+export default function PlayerPage() {
+  return <StudioPerformance />;
+}
