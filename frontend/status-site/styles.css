@@ -73,3 +73,19 @@ footer button,.catalog p button { border:0; background:none; padding:4px 0; text
 }
 .art .display-cover { min-height:0; }
 .disc:has(.record-cover) { border:0; overflow:hidden; border-radius:4px; }
+
+/* The public preview uses the same stage and song hierarchy as Studio. */
+.library-layout .listen-card {
+  background: radial-gradient(ellipse at top left, #51704f, transparent 65%), #18392e;
+}
+.library-layout .art { background: transparent; }
+.transport button, nav a { border-radius: 999px; }
+.catalog .tools { padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.song[data-selected=true] { box-shadow: inset 3px 0 #52724e; }
+@media (min-width: 701px) {
+  .library-layout { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .library-layout .listen-card { position: static; display: grid; grid-template-columns: clamp(140px, 18vw, 205px) minmax(0, 1fr); align-items: center; gap: 28px; padding: 26px; }
+  .listen-card .art { height: auto; aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: #263d30; }
+  .listen-copy { padding: 0; }
+  .catalog ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type CSSProperties } from "react";
+import { BambooArtwork } from "./BambooArtwork";
 import { PlayAlong } from "./PlayAlong";
 import Link from "next/link";
 import { SONG_LIBRARY_GROUPS, songLibraryGroup, songLibraryGroupLabel } from "@/lib/songLibraryGroups";
@@ -9,6 +10,10 @@ import { DisplayCover, SpeakerBacking } from "./SongMedia";
 import { BrandMark, Icon, formatTime } from "./StudioShell";
 import { useStudio } from "./runtime/useStudio";
 import { QueueResizeHandle } from "./QueueResizeHandle";
+
+function hasHandSigns(song?: { id: string; category?: string }) {
+  return song?.category === "simple_tune" || song?.id === "balonku_ada_lima";
+}
 
 export function StudioPerformance() {
   const { snapshot: s, actions: a, robotMode, outputLabel, devices } = useStudio();
@@ -25,8 +30,10 @@ export function StudioPerformance() {
   const categories = SONG_LIBRARY_GROUPS.filter((category) => category.id !== "hardware"
     && s.catalog.some((song) => songLibraryGroup(song) === category.id));
   const songs = s.catalog.filter((song) => {
-    const included = collection === "all" || (collection === "favorites"
-      ? s.preferences.favoriteIds.includes(song.id) : s.preferences.recentIds.includes(song.id));
+    const included = collection === "all"
+      || (collection === "join" && hasHandSigns(song))
+      || (collection === "favorites" && s.preferences.favoriteIds.includes(song.id))
+      || (collection === "recent" && s.preferences.recentIds.includes(song.id));
     return included && (group === "all" || songLibraryGroup(song) === group)
       && `${song.title} ${(song.aliases ?? []).join(" ")}`.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase());
   });
@@ -35,13 +42,13 @@ export function StudioPerformance() {
   return (
     <div className="performance-workspace">
       <div className="performance-heading">
-        <div><p className="studio-eyebrow">ANGKLOBOT / PERFORMANCE WORKSPACE</p><h1>Let the music play.</h1></div>
+        <h1>Performance studio</h1>
         <Link className="performance-connect" href="/studio/device"><Icon name="phone" size={17} /> Robot &amp; phone connection <Icon name="arrow" size={16} /></Link>
       </div>
       <div className="performance-columns" style={{ "--queue-width": `${queueDraft ?? s.preferences.queueWidth}px` } as CSSProperties}>
         <div className="performance-main">
           <section className="performance-current" aria-label="Selected song">
-            <div className={`performance-art${playing ? " is-playing" : ""}`}><DisplayCover song={selected} playing={playing}><BrandMark /><span>ANGKLOBOT SESSIONS</span></DisplayCover></div>
+            <div className={`performance-art${playing ? " is-playing" : ""}`}><DisplayCover song={selected} playing={playing}><BambooArtwork /></DisplayCover></div>
             <div className="performance-current-copy">
               <p className="performance-kicker"><span className={playing ? "is-playing" : ""} />{playing ? "NOW PLAYING" : "SELECTED"} · {outputLabel.toUpperCase()}</p>
               <h2>{s.songStatus === "loading" ? "Preparing arrangement…" : selected?.title ?? "Choose a song"}</h2>
@@ -50,15 +57,15 @@ export function StudioPerformance() {
               <div className="performance-current-actions">
                 <button className="performance-primary" disabled={!canPlay || s.playback === "starting"}
                   onClick={() => playing ? a.pause() : void a.play()}><Icon name={playing ? "pause" : "play"} size={18} />{playing ? "Pause" : s.playback === "starting" ? "Starting…" : robotMode ? "Play on angklung" : "Play preview"}</button>
-                {(selected?.category === "simple_tune" || selected?.id === "balonku_ada_lima") && <button className="performance-secondary" aria-pressed={join} onClick={() => setJoin(!join)}>Play along</button>}
+                {hasHandSigns(selected) && <button className="performance-secondary" aria-pressed={join} onClick={() => setJoin(!join)}>Hand signs</button>}
                 <button className="performance-secondary" disabled={!s.schedule} onClick={a.stop}><Icon name="stop" size={15} /> Stop</button>
               </div>
             </div>
           </section>
 
-          {join && (selected?.category === "simple_tune" || selected?.id === "balonku_ada_lima") && s.schedule && <PlayAlong schedule={s.schedule} seconds={s.positionSeconds} playback={s.playback}/>}
+          {join && hasHandSigns(selected) && s.schedule && <PlayAlong schedule={s.schedule} seconds={s.positionSeconds} playback={s.playback}/>}
           <section className="performance-library" aria-label="Performance library">
-            <div className="performance-section-heading"><h2>Your library <span>{s.catalog.length}</span></h2><span>Pick a song. Build your queue.</span></div>
+            <div className="performance-section-heading"><h2>Your library <span>{s.catalog.length}</span></h2></div>
             <div className="performance-library-tools">
               <label className="studio-search"><Icon name="search" size={19} /><input aria-label="Search performance library" placeholder="Search songs…" value={query} onChange={(event) => setQuery(event.target.value)} /></label>
               <select aria-label="Filter collection" value={group} onChange={(event) => setGroup(event.target.value)}>
@@ -66,7 +73,7 @@ export function StudioPerformance() {
               </select>
             </div>
             <div className="performance-library-tabs" aria-label="Library view">
-              {[["all", "All songs"], ["favorites", "Favourites"], ["recent", "Recently played"]].map(([value, label]) =>
+              {[["all", "All songs"], ["join", "Play along"], ["favorites", "Favourites"], ["recent", "Recently played"]].map(([value, label]) =>
                 <button key={value} aria-pressed={collection === value} onClick={() => setCollection(value)}>{label}</button>)}
               <span>{songs.length} {songs.length === 1 ? "song" : "songs"}</span>
             </div>
@@ -111,7 +118,7 @@ export function StudioPerformance() {
               </li>;
             })}
           </ol>
-          {!upcoming.length && <div className="performance-empty-queue"><Icon name="queue" size={28} /><h3>Make room for the next song.</h3><p>Use the add-to-queue button beside a song.</p></div>}
+          {!upcoming.length && <div className="performance-empty-queue"><Icon name="queue" size={28} /><h3>Your queue is empty</h3><p>Use the add-to-queue button beside a song.</p></div>}
           <div className="performance-queue-options">
             <button aria-pressed={s.shuffle} onClick={() => a.setShuffle(!s.shuffle)}><Icon name="shuffle" size={16} /> Shuffle {s.shuffle ? "on" : "off"}</button>
             <button aria-label={`Queue repeat: ${s.repeat}`} onClick={() => a.setRepeat(s.repeat === "off" ? "all" : s.repeat === "all" ? "one" : "off")}><Icon name="repeat" size={16} />{s.repeat === "off" ? "Repeat off" : s.repeat === "all" ? "Repeat all" : "Repeat one"}</button>
