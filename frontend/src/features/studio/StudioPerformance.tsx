@@ -77,7 +77,7 @@ export function StudioPerformance() {
                 <button key={value} aria-pressed={collection === value} onClick={() => setCollection(value)}>{label}</button>)}
               <span>{songs.length} {songs.length === 1 ? "song" : "songs"}</span>
             </div>
-            <div className="performance-song-list" tabIndex={0} aria-label="Available songs">
+            <div className="performance-song-list" role="group" aria-label="Available songs">
               <div className="performance-list-labels" aria-hidden="true"><span>#</span><span>TITLE</span><span>COLLECTION</span><span>ACTIONS</span></div>
               {songs.map((song, index) => {
                 const current = song.id === s.selectedSongId;
