@@ -59,7 +59,7 @@ export const SONG_PERFORMANCE_PROFILES: Record<string, SongPerformanceProfile> =
     "attack_interval_q25_seconds": 0.37
   },
   "photograph_ed_sheeran": {
-    "tempo_bpm": 97,
+    "tempo_bpm": 108,
     "release_seconds": 0.04,
     "repeat_gap_seconds": 0.06,
     "source_bpm": 108,
