@@ -6,7 +6,7 @@ import { buildFullAngklungRack } from "@/lib/instrumentMap";
 import { useStudio } from "./runtime/useStudio";
 
 export function StudioManual() {
-  const { manual, calibration, robotMode, toggleOutput, actions } = useStudio();
+  const { manual, calibration, robotMode, actions } = useStudio();
   const [calibrating, setCalibrating] = useState(false);
   const [ceilings, setCeilings] = useState<(number | null)[] | null>(null);
   const [tested, setTested] = useState<{ channel: number; power: number } | null>(null);
@@ -109,8 +109,14 @@ export function StudioManual() {
       <p>Hold a note to play its motor. Release to stop. One motor at a time.</p>
     </div></div>
     <section className="studio-panel studio-settings-panel" aria-label="Manual motor controls">
-      {!robotMode && <button onClick={toggleOutput}>Switch to angklung robot</button>}
-      {!manual && <p role="status">On the Mac, open <Link href="/studio/device">Devices</Link>, enable the controller, and connect Arduino USB to play manual notes.</p>}
+      {!manual ? <div className="studio-playlist-notice">
+        <div><h2>{robotMode ? "Manual controls need a USB connection" : "Manual notes use the angklung robot"}</h2>
+          <p>{robotMode ? "Enable the Mac controller and connect the Arduino over USB to unlock the note pads."
+            : "Mac audio is selected. Open Devices to connect the rack, or return to the player for an audio preview."}</p>
+        </div>
+        <Link className="performance-connect" href="/studio/device">Open Devices</Link>
+        <Link className="performance-connect" href="/studio">Back to player</Link>
+      </div> : <>
       <label><input type="checkbox" checked={calibrating} disabled={saving} onChange={event => { release(); setCalibrating(event.target.checked); }} /> Calibration mode</label>
       {calibrating && <section className="studio-calibration-panel" aria-label="Fortissimo calibration">
         <h2>Set each note’s fortissimo (ff)</h2>
@@ -168,8 +174,9 @@ export function StudioManual() {
             {calibrating && <small>{ceilings ? ceilings[channel] === null ? "Song ff: original default" : `Song ff max: ${ceilings[channel]}%` : "Song ff: not loaded"}</small>}
           </button>)}
       </div>
-      <button onClick={() => { release(); actions.stop(); }}>Stop all motors</button>
-      <p role="status">{error || (active !== null ? "Playing while held" : "Ready when connected")}</p>
+      <p role="status">{error || (active !== null ? "Playing while held" : "Ready to play")}</p>
+      </>}
+      {robotMode && <button onClick={() => { release(); actions.stop(); }}>Stop all motors</button>}
     </section>
   </>;
 }
