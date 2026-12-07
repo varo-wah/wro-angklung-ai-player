@@ -1,0 +1,283 @@
+{
+  "format_version": "angklung_song.v1",
+  "id": "i_saw_three_ships",
+  "title": "I Saw Three Ships",
+  "aliases": [
+    "I Saw Three Ships Come Sailing In"
+  ],
+  "category": "christmas",
+  "difficulty": "easy",
+  "physical_rack_map": "G3-C6",
+  "arrangement_status": "software_validated_needs_listening_review",
+  "playable": true,
+  "demo_safe": false,
+  "has_validated_notes": true,
+  "tempo_bpm": 100,
+  "time_signature": "6/8",
+  "playback_policy": "authored",
+  "arrangement_policy": {
+    "preserve_authored_dynamics": true
+  },
+  "dynamics_profile": {
+    "unit": "beats",
+    "sections": [
+      [
+        0,
+        "First sailing phrase",
+        1.03,
+        1.03
+      ],
+      [
+        12,
+        "Answering phrase",
+        1.26,
+        1.26
+      ]
+    ]
+  },
+  "metadata": {
+    "source": "Traditional English jig carol. One verse. https://trillian.mit.edu/~jc/music/abc/xmas/I_Saw_Three_Ships_C.abc"
+  },
+  "notes": [
+    {
+      "note": "G4",
+      "beat": 0,
+      "duration_beats": 0.5,
+      "role": "melody"
+    },
+    {
+      "note": "C4",
+      "beat": 0.5,
+      "duration_beats": 0.25,
+      "role": "accompaniment"
+    },
+    {
+      "note": "C5",
+      "beat": 0.5,
+      "duration_beats": 1,
+      "role": "melody"
+    },
+    {
+      "note": "C5",
+      "beat": 1.5,
+      "duration_beats": 0.5,
+      "role": "melody"
+    },
+    {
+      "note": "D5",
+      "beat": 2,
+      "duration_beats": 1,
+      "role": "melody"
+    },
+    {
+      "note": "E5",
+      "beat": 3,
+      "duration_beats": 0.5,
+      "role": "melody"
+    },
+    {
+      "note": "C4",
+      "beat": 3.5,
+      "duration_beats": 0.25,
+      "role": "accompaniment"
+    },
+    {
+      "note": "G5",
+      "beat": 3.5,
+      "duration_beats": 1,
+      "role": "melody"
+    },
+    {
+      "note": "E5",
+      "beat": 4.5,
+      "duration_beats": 0.5,
+      "role": "melody"
+    },
+    {
+      "note": "D5",
+      "beat": 5,
+      "duration_beats": 1,
+      "role": "melody"
+    },
+    {
+      "note": "F5",
+      "beat": 6,
+      "duration_beats": 0.5,
+      "role": "melody"
+    },
+    {
+      "note": "C4",
+      "beat": 6.5,
+      "duration_beats": 0.25,
+      "role": "accompaniment"
+    },
+    {
+      "note": "E5",
+      "beat": 6.5,
+      "duration_beats": 1,
+      "role": "melody"
+    },
+    {
+      "note": "C5",
+      "beat": 7.5,
+      "duration_beats": 0.5,
+      "role": "melody"
+    },
+    {
+      "note": "C5",
+      "beat": 8,
+      "duration_beats": 1,
+      "role": "melody"
+    },
+    {
+      "note": "E5",
+      "beat": 9,
+      "duration_beats": 0.5,
+      "role": "melody"
+    },
+    {
+      "note": "G3",
+      "beat": 9.5,
+      "duration_beats": 0.25,
+      "role": "accompaniment"
+    },
+    {
+      "note": "D5",
+      "beat": 9.5,
+      "duration_beats": 1,
+      "role": "melody"
+    },
+    {
+      "note": "B4",
+      "beat": 10.5,
+      "duration_beats": 0.5,
+      "role": "melody"
+    },
+    {
+      "note": "G4",
+      "beat": 11,
+      "duration_beats": 1,
+      "role": "melody"
+    },
+    {
+      "note": "G4",
+      "beat": 12,
+      "duration_beats": 0.5,
+      "role": "melody"
+    },
+    {
+      "note": "C4",
+      "beat": 12.5,
+      "duration_beats": 0.25,
+      "role": "accompaniment"
+    },
+    {
+      "note": "C5",
+      "beat": 12.5,
+      "duration_beats": 1,
+      "role": "melody"
+    },
+    {
+      "note": "C5",
+      "beat": 13.5,
+      "duration_beats": 0.5,
+      "role": "melody"
+    },
+    {
+      "note": "D5",
+      "beat": 14,
+      "duration_beats": 1,
+      "role": "melody"
+    },
+    {
+      "note": "E5",
+      "beat": 15,
+      "duration_beats": 0.5,
+      "role": "melody"
+    },
+    {
+      "note": "C4",
+      "beat": 15.5,
+      "duration_beats": 0.25,
+      "role": "accompaniment"
+    },
+    {
+      "note": "G5",
+      "beat": 15.5,
+      "duration_beats": 1,
+      "role": "melody"
+    },
+    {
+      "note": "E5",
+      "beat": 16.5,
+      "duration_beats": 0.5,
+      "role": "melody"
+    },
+    {
+      "note": "D5",
+      "beat": 17,
+      "duration_beats": 1,
+      "role": "melody"
+    },
+    {
+      "note": "F5",
+      "beat": 18,
+      "duration_beats": 0.5,
+      "role": "melody"
+    },
+    {
+      "note": "C4",
+      "beat": 18.5,
+      "duration_beats": 0.25,
+      "role": "accompaniment"
+    },
+    {
+      "note": "E5",
+      "beat": 18.5,
+      "duration_beats": 1,
+      "role": "melody"
+    },
+    {
+      "note": "C5",
+      "beat": 19.5,
+      "duration_beats": 0.5,
+      "role": "melody"
+    },
+    {
+      "note": "C5",
+      "beat": 20,
+      "duration_beats": 0.5,
+      "role": "melody"
+    },
+    {
+      "note": "D5",
+      "beat": 20.5,
+      "duration_beats": 0.5,
+      "role": "melody"
+    },
+    {
+      "note": "E5",
+      "beat": 21,
+      "duration_beats": 0.5,
+      "role": "melody"
+    },
+    {
+      "note": "G3",
+      "beat": 21.5,
+      "duration_beats": 0.25,
+      "role": "accompaniment"
+    },
+    {
+      "note": "D5",
+      "beat": 21.5,
+      "duration_beats": 1.5,
+      "role": "melody"
+    },
+    {
+      "note": "C5",
+      "beat": 23,
+      "duration_beats": 1,
+      "role": "melody"
+    }
+  ]
+}

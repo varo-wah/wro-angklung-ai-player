@@ -1203,5 +1203,434 @@
     "priority": "medium",
     "reason": "Short C-major rack cut of the instrumental intro and opening chorus melody from the Hal Leonard piano score.",
     "path": "/songs/arrangements/dtmf_angklung_variation.json"
+  },
+  {
+    "id": "jingle_bells",
+    "title": "Jingle Bells",
+    "aliases": [
+      "One Horse Open Sleigh",
+      "Dashing Through the Snow"
+    ],
+    "category": "christmas",
+    "difficulty": "easy",
+    "physical_rack_map": "G3-C6",
+    "arrangement_status": "software_validated_needs_listening_review",
+    "playable": true,
+    "demo_safe": false,
+    "has_validated_notes": true,
+    "active": true,
+    "visible_in_guest": true,
+    "path": "/songs/arrangements/jingle_bells.json"
+  },
+  {
+    "id": "we_wish_you_a_merry_christmas",
+    "title": "We Wish You a Merry Christmas",
+    "aliases": [
+      "We Wish You",
+      "Good Tidings"
+    ],
+    "category": "christmas",
+    "difficulty": "easy",
+    "physical_rack_map": "G3-C6",
+    "arrangement_status": "software_validated_needs_listening_review",
+    "playable": true,
+    "demo_safe": false,
+    "has_validated_notes": true,
+    "active": true,
+    "visible_in_guest": true,
+    "path": "/songs/arrangements/we_wish_you_a_merry_christmas.json"
+  },
+  {
+    "id": "up_on_the_housetop",
+    "title": "Up on the Housetop",
+    "aliases": [
+      "Up on the House Top",
+      "Reindeer Pause"
+    ],
+    "category": "christmas",
+    "difficulty": "easy",
+    "physical_rack_map": "G3-C6",
+    "arrangement_status": "software_validated_needs_listening_review",
+    "playable": true,
+    "demo_safe": false,
+    "has_validated_notes": true,
+    "active": true,
+    "visible_in_guest": true,
+    "path": "/songs/arrangements/up_on_the_housetop.json"
+  },
+  {
+    "id": "jolly_old_saint_nicholas",
+    "title": "Jolly Old Saint Nicholas",
+    "aliases": [
+      "Jolly Old St Nicholas",
+      "Jolly Old St. Nick"
+    ],
+    "category": "christmas",
+    "difficulty": "easy",
+    "physical_rack_map": "G3-C6",
+    "arrangement_status": "software_validated_needs_listening_review",
+    "playable": true,
+    "demo_safe": false,
+    "has_validated_notes": true,
+    "active": true,
+    "visible_in_guest": true,
+    "path": "/songs/arrangements/jolly_old_saint_nicholas.json"
+  },
+  {
+    "id": "silent_night",
+    "title": "Silent Night",
+    "aliases": [
+      "Stille Nacht",
+      "Malam Kudus"
+    ],
+    "category": "christmas",
+    "difficulty": "easy",
+    "physical_rack_map": "G3-C6",
+    "arrangement_status": "software_validated_needs_listening_review",
+    "playable": true,
+    "demo_safe": false,
+    "has_validated_notes": true,
+    "active": true,
+    "visible_in_guest": true,
+    "path": "/songs/arrangements/silent_night.json"
+  },
+  {
+    "id": "deck_the_halls",
+    "title": "Deck the Halls",
+    "aliases": [
+      "Deck the Hall",
+      "Nos Galan",
+      "Fa La La"
+    ],
+    "category": "christmas",
+    "difficulty": "easy",
+    "physical_rack_map": "G3-C6",
+    "arrangement_status": "software_validated_needs_listening_review",
+    "playable": true,
+    "demo_safe": false,
+    "has_validated_notes": true,
+    "active": true,
+    "visible_in_guest": true,
+    "path": "/songs/arrangements/deck_the_halls.json"
+  },
+  {
+    "id": "joy_to_the_world",
+    "title": "Joy to the World",
+    "aliases": [
+      "Antioch"
+    ],
+    "category": "christmas",
+    "difficulty": "easy",
+    "physical_rack_map": "G3-C6",
+    "arrangement_status": "software_validated_needs_listening_review",
+    "playable": true,
+    "demo_safe": false,
+    "has_validated_notes": true,
+    "active": true,
+    "visible_in_guest": true,
+    "path": "/songs/arrangements/joy_to_the_world.json"
+  },
+  {
+    "id": "o_christmas_tree",
+    "title": "O Christmas Tree",
+    "aliases": [
+      "O Tannenbaum",
+      "Oh Christmas Tree"
+    ],
+    "category": "christmas",
+    "difficulty": "easy",
+    "physical_rack_map": "G3-C6",
+    "arrangement_status": "software_validated_needs_listening_review",
+    "playable": true,
+    "demo_safe": false,
+    "has_validated_notes": true,
+    "active": true,
+    "visible_in_guest": true,
+    "path": "/songs/arrangements/o_christmas_tree.json"
+  },
+  {
+    "id": "the_first_noel",
+    "title": "The First Noel",
+    "aliases": [
+      "The First Nowell",
+      "The First Noël"
+    ],
+    "category": "christmas",
+    "difficulty": "easy",
+    "physical_rack_map": "G3-C6",
+    "arrangement_status": "software_validated_needs_listening_review",
+    "playable": true,
+    "demo_safe": false,
+    "has_validated_notes": true,
+    "active": true,
+    "visible_in_guest": true,
+    "path": "/songs/arrangements/the_first_noel.json"
+  },
+  {
+    "id": "away_in_a_manger",
+    "title": "Away in a Manger",
+    "aliases": [
+      "Mueller",
+      "Luther’s Cradle Hymn"
+    ],
+    "category": "christmas",
+    "difficulty": "easy",
+    "physical_rack_map": "G3-C6",
+    "arrangement_status": "software_validated_needs_listening_review",
+    "playable": true,
+    "demo_safe": false,
+    "has_validated_notes": true,
+    "active": true,
+    "visible_in_guest": true,
+    "path": "/songs/arrangements/away_in_a_manger.json"
+  },
+  {
+    "id": "good_king_wenceslas",
+    "title": "Good King Wenceslas",
+    "aliases": [
+      "Good King Wenceslaus",
+      "Tempus adest floridum"
+    ],
+    "category": "christmas",
+    "difficulty": "easy",
+    "physical_rack_map": "G3-C6",
+    "arrangement_status": "software_validated_needs_listening_review",
+    "playable": true,
+    "demo_safe": false,
+    "has_validated_notes": true,
+    "active": true,
+    "visible_in_guest": true,
+    "path": "/songs/arrangements/good_king_wenceslas.json"
+  },
+  {
+    "id": "hark_the_herald_angels_sing",
+    "title": "Hark! The Herald Angels Sing",
+    "aliases": [
+      "Hark the Herald",
+      "Mendelssohn Christmas Carol"
+    ],
+    "category": "christmas",
+    "difficulty": "easy",
+    "physical_rack_map": "G3-C6",
+    "arrangement_status": "software_validated_needs_listening_review",
+    "playable": true,
+    "demo_safe": false,
+    "has_validated_notes": true,
+    "active": true,
+    "visible_in_guest": true,
+    "path": "/songs/arrangements/hark_the_herald_angels_sing.json"
+  },
+  {
+    "id": "angels_we_have_heard_on_high",
+    "title": "Angels We Have Heard on High",
+    "aliases": [
+      "Gloria in Excelsis Deo",
+      "Les Anges dans nos campagnes"
+    ],
+    "category": "christmas",
+    "difficulty": "easy",
+    "physical_rack_map": "G3-C6",
+    "arrangement_status": "software_validated_needs_listening_review",
+    "playable": true,
+    "demo_safe": false,
+    "has_validated_notes": true,
+    "active": true,
+    "visible_in_guest": true,
+    "path": "/songs/arrangements/angels_we_have_heard_on_high.json"
+  },
+  {
+    "id": "god_rest_ye_merry_gentlemen",
+    "title": "God Rest Ye Merry, Gentlemen",
+    "aliases": [
+      "God Rest You Merry Gentlemen",
+      "Tidings of Comfort and Joy"
+    ],
+    "category": "christmas",
+    "difficulty": "easy",
+    "physical_rack_map": "G3-C6",
+    "arrangement_status": "software_validated_needs_listening_review",
+    "playable": true,
+    "demo_safe": false,
+    "has_validated_notes": true,
+    "active": true,
+    "visible_in_guest": true,
+    "path": "/songs/arrangements/god_rest_ye_merry_gentlemen.json"
+  },
+  {
+    "id": "i_saw_three_ships",
+    "title": "I Saw Three Ships",
+    "aliases": [
+      "I Saw Three Ships Come Sailing In"
+    ],
+    "category": "christmas",
+    "difficulty": "easy",
+    "physical_rack_map": "G3-C6",
+    "arrangement_status": "software_validated_needs_listening_review",
+    "playable": true,
+    "demo_safe": false,
+    "has_validated_notes": true,
+    "active": true,
+    "visible_in_guest": true,
+    "path": "/songs/arrangements/i_saw_three_ships.json"
+  },
+  {
+    "id": "the_holly_and_the_ivy",
+    "title": "The Holly and the Ivy",
+    "aliases": [
+      "Holly and Ivy"
+    ],
+    "category": "christmas",
+    "difficulty": "easy",
+    "physical_rack_map": "G3-C6",
+    "arrangement_status": "software_validated_needs_listening_review",
+    "playable": true,
+    "demo_safe": false,
+    "has_validated_notes": true,
+    "active": true,
+    "visible_in_guest": true,
+    "path": "/songs/arrangements/the_holly_and_the_ivy.json"
+  },
+  {
+    "id": "o_come_all_ye_faithful",
+    "title": "O Come, All Ye Faithful",
+    "aliases": [
+      "Adeste Fideles",
+      "O Come Let Us Adore Him"
+    ],
+    "category": "christmas",
+    "difficulty": "easy",
+    "physical_rack_map": "G3-C6",
+    "arrangement_status": "software_validated_needs_listening_review",
+    "playable": true,
+    "demo_safe": false,
+    "has_validated_notes": true,
+    "active": true,
+    "visible_in_guest": true,
+    "path": "/songs/arrangements/o_come_all_ye_faithful.json"
+  },
+  {
+    "id": "we_three_kings",
+    "title": "We Three Kings",
+    "aliases": [
+      "We Three Kings of Orient Are",
+      "Star of Wonder"
+    ],
+    "category": "christmas",
+    "difficulty": "easy",
+    "physical_rack_map": "G3-C6",
+    "arrangement_status": "software_validated_needs_listening_review",
+    "playable": true,
+    "demo_safe": false,
+    "has_validated_notes": true,
+    "active": true,
+    "visible_in_guest": true,
+    "path": "/songs/arrangements/we_three_kings.json"
+  },
+  {
+    "id": "ding_dong_merrily_on_high",
+    "title": "Ding Dong! Merrily on High",
+    "aliases": [
+      "Ding Dong Merrily",
+      "Branle de l’Official"
+    ],
+    "category": "christmas",
+    "difficulty": "easy",
+    "physical_rack_map": "G3-C6",
+    "arrangement_status": "software_validated_needs_listening_review",
+    "playable": true,
+    "demo_safe": false,
+    "has_validated_notes": true,
+    "active": true,
+    "visible_in_guest": true,
+    "path": "/songs/arrangements/ding_dong_merrily_on_high.json"
+  },
+  {
+    "id": "go_tell_it_on_the_mountain",
+    "title": "Go Tell It on the Mountain",
+    "aliases": [
+      "Go Tell It",
+      "Go, Tell It on the Mountain"
+    ],
+    "category": "christmas",
+    "difficulty": "easy",
+    "physical_rack_map": "G3-C6",
+    "arrangement_status": "software_validated_needs_listening_review",
+    "playable": true,
+    "demo_safe": false,
+    "has_validated_notes": true,
+    "active": true,
+    "visible_in_guest": true,
+    "path": "/songs/arrangements/go_tell_it_on_the_mountain.json"
+  },
+  {
+    "id": "o_come_o_come_emmanuel",
+    "title": "O Come, O Come, Emmanuel",
+    "aliases": [
+      "Veni Emmanuel",
+      "O Come Emmanuel"
+    ],
+    "category": "christmas",
+    "difficulty": "easy",
+    "physical_rack_map": "G3-C6",
+    "arrangement_status": "software_validated_needs_listening_review",
+    "playable": true,
+    "demo_safe": false,
+    "has_validated_notes": true,
+    "active": true,
+    "visible_in_guest": true,
+    "path": "/songs/arrangements/o_come_o_come_emmanuel.json"
+  },
+  {
+    "id": "bring_a_torch_jeannette_isabella",
+    "title": "Bring a Torch, Jeannette, Isabella",
+    "aliases": [
+      "Un flambeau, Jeannette, Isabelle",
+      "Bring a Torch"
+    ],
+    "category": "christmas",
+    "difficulty": "easy",
+    "physical_rack_map": "G3-C6",
+    "arrangement_status": "software_validated_needs_listening_review",
+    "playable": true,
+    "demo_safe": false,
+    "has_validated_notes": true,
+    "active": true,
+    "visible_in_guest": true,
+    "path": "/songs/arrangements/bring_a_torch_jeannette_isabella.json"
+  },
+  {
+    "id": "the_snow_lay_on_the_ground",
+    "title": "The Snow Lay on the Ground",
+    "aliases": [
+      "Venite Adoremus"
+    ],
+    "category": "christmas",
+    "difficulty": "easy",
+    "physical_rack_map": "G3-C6",
+    "arrangement_status": "software_validated_needs_listening_review",
+    "playable": true,
+    "demo_safe": false,
+    "has_validated_notes": true,
+    "active": true,
+    "visible_in_guest": true,
+    "path": "/songs/arrangements/the_snow_lay_on_the_ground.json"
+  },
+  {
+    "id": "auld_lang_syne",
+    "title": "Auld Lang Syne",
+    "aliases": [
+      "For Auld Lang Syne",
+      "New Year’s Eve"
+    ],
+    "category": "christmas",
+    "difficulty": "easy",
+    "physical_rack_map": "G3-C6",
+    "arrangement_status": "software_validated_needs_listening_review",
+    "playable": true,
+    "demo_safe": false,
+    "has_validated_notes": true,
+    "active": true,
+    "visible_in_guest": true,
+    "path": "/songs/arrangements/auld_lang_syne.json"
   }
 ]

@@ -1,19 +1,15 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { Fragment, useState, type CSSProperties } from "react";
 import { BambooArtwork } from "./BambooArtwork";
 import { PlayAlong } from "./PlayAlong";
 import Link from "next/link";
-import { SONG_LIBRARY_GROUPS, songLibraryGroup, songLibraryGroupLabel } from "@/lib/songLibraryGroups";
+import { hasHandSigns, SONG_LIBRARY_GROUPS, songLibraryGroup, songLibraryGroupLabel } from "@/lib/songLibraryGroups";
 import { VIVA_INSTRUMENTAL_ID } from "../../lib/speakerPart";
 import { DisplayCover, SpeakerBacking } from "./SongMedia";
 import { BrandMark, Icon, formatTime } from "./StudioShell";
 import { useStudio } from "./runtime/useStudio";
 import { QueueResizeHandle } from "./QueueResizeHandle";
-
-function hasHandSigns(song?: { id: string; category?: string }) {
-  return song?.category === "simple_tune" || song?.id === "balonku_ada_lima";
-}
 
 export function StudioPerformance({ playAlong = false }: { playAlong?: boolean }) {
   const { snapshot: s, actions: a, robotMode, outputLabel, devices } = useStudio();
@@ -38,6 +34,10 @@ export function StudioPerformance({ playAlong = false }: { playAlong?: boolean }
       && `${song.title} ${(song.aliases ?? []).join(" ")}`.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase());
   });
   if (collection === "recent") songs.sort((left, right) => s.preferences.recentIds.indexOf(left.id) - s.preferences.recentIds.indexOf(right.id));
+
+  const grouped = playAlong && collection !== "recent";
+  if (grouped) songs.sort((left, right) =>
+    songLibraryGroupLabel(left).localeCompare(songLibraryGroupLabel(right)) || left.title.localeCompare(right.title));
 
   return (
     <div className="performance-workspace">
@@ -82,7 +82,10 @@ export function StudioPerformance({ playAlong = false }: { playAlong?: boolean }
               {songs.map((song, index) => {
                 const current = song.id === s.selectedSongId;
                 const favorite = s.preferences.favoriteIds.includes(song.id);
-                return <div className={`performance-song-row${current ? " is-selected" : ""}`} key={song.id}>
+                const section = grouped && (index === 0 || songLibraryGroup(song) !== songLibraryGroup(songs[index - 1]));
+                return <Fragment key={song.id}>
+                  {section && <h3 className="play-along-collection">{songLibraryGroupLabel(song)}</h3>}
+                  <div className={`performance-song-row${current ? " is-selected" : ""}`}>
                   <span className="performance-song-number">{current && playing ? <span className="performance-equalizer" aria-label="Playing"><i /><i /><i /></span> : String(index + 1).padStart(2, "0")}</span>
                   <button className="performance-song-title" aria-label={`Select ${song.title}`} aria-pressed={current} onClick={() => void a.selectSong(song.id)}><strong>{song.title}</strong><small>{current ? playing ? "Playing" : "Selected" : songLibraryGroupLabel(song)}</small></button>
                   <span className="performance-song-category">{song.id === VIVA_INSTRUMENTAL_ID ? "Instrumental demo" : songLibraryGroupLabel(song)}</span>
@@ -91,7 +94,7 @@ export function StudioPerformance({ playAlong = false }: { playAlong?: boolean }
                     <button className="studio-icon-button" aria-label={`Add ${song.title} to queue`} title="Add to queue" disabled={s.queue.length >= 200 || (robotMode && !s.schedule)} onClick={() => { a.addToQueue(song.id); setAnnouncement(`${song.title} added to queue.`); }}><Icon name="queueAdd" size={18} /></button>
                     <button className="studio-icon-button performance-row-favorite" aria-label={`${favorite ? "Unfavourite" : "Favourite"} ${song.title}`} aria-pressed={favorite} onClick={() => a.toggleFavorite(song.id)}><Icon name="heart" size={17} /></button>
                   </div>
-                </div>;
+                </div></Fragment>;
               })}
               {!songs.length && <div className="performance-empty"><Icon name="search" size={27} /><h3>{s.catalogStatus === "loading" ? "Loading your library…" : s.catalogStatus === "error" ? "Library unavailable" : "No songs found"}</h3><p>{s.catalogStatus === "error" ? "Use Retry above to load the library." : "Try another collection or search."}</p></div>}
             </div>

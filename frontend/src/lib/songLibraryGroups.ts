@@ -28,3 +28,8 @@ export function songLibraryGroup(song: SongCatalogEntry): SongLibraryGroup {
 export function songLibraryGroupLabel(song: SongCatalogEntry): string {
   return SONG_LIBRARY_GROUPS.find(group => group.id === songLibraryGroup(song))!.label;
 }
+
+export function hasHandSigns(song?: { id: string; category?: string }) {
+  return song?.category === "simple_tune" || song?.category === "christmas"
+    || song?.id === "balonku_ada_lima" || song?.id === "cant_help_falling_in_love";
+}

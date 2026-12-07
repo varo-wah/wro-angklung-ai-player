@@ -219,3 +219,12 @@
   .performance-current-copy > .performance-current-actions, .performance-current-copy > .speaker-backing { grid-column: 1 / -1; }
   .performance-workspace .performance-current h2 { margin: 0; }
 }
+
+.play-along-collection {
+  margin: 18px 0 2px;
+  padding: 8px 12px;
+  color: var(--selected-ink);
+  background: var(--surface-alt);
+  border-radius: 6px;
+  font-weight: 600;
+}

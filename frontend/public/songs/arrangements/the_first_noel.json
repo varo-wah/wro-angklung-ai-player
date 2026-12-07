@@ -1,0 +1,626 @@
+{
+  "format_version": "angklung_song.v1",
+  "id": "the_first_noel",
+  "title": "The First Noel",
+  "aliases": [
+    "The First Nowell",
+    "The First Noël"
+  ],
+  "category": "christmas",
+  "difficulty": "easy",
+  "physical_rack_map": "G3-C6",
+  "arrangement_status": "software_validated_needs_listening_review",
+  "playable": true,
+  "demo_safe": false,
+  "has_validated_notes": true,
+  "tempo_bpm": 96,
+  "time_signature": "3/4",
+  "playback_policy": "authored",
+  "arrangement_policy": {
+    "preserve_authored_dynamics": true
+  },
+  "dynamics_profile": {
+    "unit": "beats",
+    "sections": [
+      [
+        0,
+        "First verse",
+        1.02,
+        1.02
+      ],
+      [
+        24,
+        "Second verse phrase",
+        1.1,
+        1.1
+      ],
+      [
+        48,
+        "Noel refrain",
+        1.27,
+        1.27
+      ]
+    ]
+  },
+  "metadata": {
+    "source": "Traditional English carol. One verse and refrain, with the held dominant restored to a full bar. https://trillian.mit.edu/~jc/music/abc/xmas/First_Noel.abc"
+  },
+  "notes": [
+    {
+      "note": "E5",
+      "beat": 0,
+      "duration_beats": 0.5,
+      "role": "melody"
+    },
+    {
+      "note": "D5",
+      "beat": 0.5,
+      "duration_beats": 0.5,
+      "role": "melody"
+    },
+    {
+      "note": "C4",
+      "beat": 1,
+      "duration_beats": 0.25,
+      "role": "accompaniment"
+    },
+    {
+      "note": "C5",
+      "beat": 1,
+      "duration_beats": 1.5,
+      "role": "melody"
+    },
+    {
+      "note": "D5",
+      "beat": 2.5,
+      "duration_beats": 0.5,
+      "role": "melody"
+    },
+    {
+      "note": "E5",
+      "beat": 3,
+      "duration_beats": 0.5,
+      "role": "melody"
+    },
+    {
+      "note": "F5",
+      "beat": 3.5,
+      "duration_beats": 0.5,
+      "role": "melody"
+    },
+    {
+      "note": "C4",
+      "beat": 4,
+      "duration_beats": 0.25,
+      "role": "accompaniment"
+    },
+    {
+      "note": "G5",
+      "beat": 4,
+      "duration_beats": 2,
+      "role": "melody"
+    },
+    {
+      "note": "A5",
+      "beat": 6,
+      "duration_beats": 0.5,
+      "role": "melody"
+    },
+    {
+      "note": "B5",
+      "beat": 6.5,
+      "duration_beats": 0.5,
+      "role": "melody"
+    },
+    {
+      "note": "F4",
+      "beat": 7,
+      "duration_beats": 0.25,
+      "role": "accompaniment"
+    },
+    {
+      "note": "C6",
+      "beat": 7,
+      "duration_beats": 1,
+      "role": "melody"
+    },
+    {
+      "note": "B5",
+      "beat": 8,
+      "duration_beats": 1,
+      "role": "melody"
+    },
+    {
+      "note": "A5",
+      "beat": 9,
+      "duration_beats": 1,
+      "role": "melody"
+    },
+    {
+      "note": "C4",
+      "beat": 10,
+      "duration_beats": 0.25,
+      "role": "accompaniment"
+    },
+    {
+      "note": "G5",
+      "beat": 10,
+      "duration_beats": 2,
+      "role": "melody"
+    },
+    {
+      "note": "A5",
+      "beat": 12,
+      "duration_beats": 0.5,
+      "role": "melody"
+    },
+    {
+      "note": "B5",
+      "beat": 12.5,
+      "duration_beats": 0.5,
+      "role": "melody"
+    },
+    {
+      "note": "F4",
+      "beat": 13,
+      "duration_beats": 0.25,
+      "role": "accompaniment"
+    },
+    {
+      "note": "C6",
+      "beat": 13,
+      "duration_beats": 1,
+      "role": "melody"
+    },
+    {
+      "note": "B5",
+      "beat": 14,
+      "duration_beats": 1,
+      "role": "melody"
+    },
+    {
+      "note": "A5",
+      "beat": 15,
+      "duration_beats": 1,
+      "role": "melody"
+    },
+    {
+      "note": "C4",
+      "beat": 16,
+      "duration_beats": 0.25,
+      "role": "accompaniment"
+    },
+    {
+      "note": "G5",
+      "beat": 16,
+      "duration_beats": 1,
+      "role": "melody"
+    },
+    {
+      "note": "A5",
+      "beat": 17,
+      "duration_beats": 1,
+      "role": "melody"
+    },
+    {
+      "note": "B5",
+      "beat": 18,
+      "duration_beats": 1,
+      "role": "melody"
+    },
+    {
+      "note": "C4",
+      "beat": 19,
+      "duration_beats": 0.25,
+      "role": "accompaniment"
+    },
+    {
+      "note": "C6",
+      "beat": 19,
+      "duration_beats": 1,
+      "role": "melody"
+    },
+    {
+      "note": "G5",
+      "beat": 20,
+      "duration_beats": 1,
+      "role": "melody"
+    },
+    {
+      "note": "F5",
+      "beat": 21,
+      "duration_beats": 1,
+      "role": "melody"
+    },
+    {
+      "note": "C4",
+      "beat": 22,
+      "duration_beats": 0.25,
+      "role": "accompaniment"
+    },
+    {
+      "note": "E5",
+      "beat": 22,
+      "duration_beats": 2,
+      "role": "melody"
+    },
+    {
+      "note": "E5",
+      "beat": 24,
+      "duration_beats": 0.5,
+      "role": "melody"
+    },
+    {
+      "note": "D5",
+      "beat": 24.5,
+      "duration_beats": 0.5,
+      "role": "melody"
+    },
+    {
+      "note": "C4",
+      "beat": 25,
+      "duration_beats": 0.25,
+      "role": "accompaniment"
+    },
+    {
+      "note": "C5",
+      "beat": 25,
+      "duration_beats": 1.5,
+      "role": "melody"
+    },
+    {
+      "note": "D5",
+      "beat": 26.5,
+      "duration_beats": 0.5,
+      "role": "melody"
+    },
+    {
+      "note": "E5",
+      "beat": 27,
+      "duration_beats": 0.5,
+      "role": "melody"
+    },
+    {
+      "note": "F5",
+      "beat": 27.5,
+      "duration_beats": 0.5,
+      "role": "melody"
+    },
+    {
+      "note": "C4",
+      "beat": 28,
+      "duration_beats": 0.25,
+      "role": "accompaniment"
+    },
+    {
+      "note": "G5",
+      "beat": 28,
+      "duration_beats": 2,
+      "role": "melody"
+    },
+    {
+      "note": "A5",
+      "beat": 30,
+      "duration_beats": 0.5,
+      "role": "melody"
+    },
+    {
+      "note": "B5",
+      "beat": 30.5,
+      "duration_beats": 0.5,
+      "role": "melody"
+    },
+    {
+      "note": "F4",
+      "beat": 31,
+      "duration_beats": 0.25,
+      "role": "accompaniment"
+    },
+    {
+      "note": "C6",
+      "beat": 31,
+      "duration_beats": 1,
+      "role": "melody"
+    },
+    {
+      "note": "B5",
+      "beat": 32,
+      "duration_beats": 1,
+      "role": "melody"
+    },
+    {
+      "note": "A5",
+      "beat": 33,
+      "duration_beats": 1,
+      "role": "melody"
+    },
+    {
+      "note": "C4",
+      "beat": 34,
+      "duration_beats": 0.25,
+      "role": "accompaniment"
+    },
+    {
+      "note": "G5",
+      "beat": 34,
+      "duration_beats": 2,
+      "role": "melody"
+    },
+    {
+      "note": "A5",
+      "beat": 36,
+      "duration_beats": 0.5,
+      "role": "melody"
+    },
+    {
+      "note": "B5",
+      "beat": 36.5,
+      "duration_beats": 0.5,
+      "role": "melody"
+    },
+    {
+      "note": "F4",
+      "beat": 37,
+      "duration_beats": 0.25,
+      "role": "accompaniment"
+    },
+    {
+      "note": "C6",
+      "beat": 37,
+      "duration_beats": 1,
+      "role": "melody"
+    },
+    {
+      "note": "B5",
+      "beat": 38,
+      "duration_beats": 1,
+      "role": "melody"
+    },
+    {
+      "note": "A5",
+      "beat": 39,
+      "duration_beats": 1,
+      "role": "melody"
+    },
+    {
+      "note": "C4",
+      "beat": 40,
+      "duration_beats": 0.25,
+      "role": "accompaniment"
+    },
+    {
+      "note": "G5",
+      "beat": 40,
+      "duration_beats": 1,
+      "role": "melody"
+    },
+    {
+      "note": "A5",
+      "beat": 41,
+      "duration_beats": 1,
+      "role": "melody"
+    },
+    {
+      "note": "B5",
+      "beat": 42,
+      "duration_beats": 1,
+      "role": "melody"
+    },
+    {
+      "note": "C4",
+      "beat": 43,
+      "duration_beats": 0.25,
+      "role": "accompaniment"
+    },
+    {
+      "note": "C6",
+      "beat": 43,
+      "duration_beats": 1,
+      "role": "melody"
+    },
+    {
+      "note": "G5",
+      "beat": 44,
+      "duration_beats": 1,
+      "role": "melody"
+    },
+    {
+      "note": "F5",
+      "beat": 45,
+      "duration_beats": 1,
+      "role": "melody"
+    },
+    {
+      "note": "C4",
+      "beat": 46,
+      "duration_beats": 0.25,
+      "role": "accompaniment"
+    },
+    {
+      "note": "E5",
+      "beat": 46,
+      "duration_beats": 2,
+      "role": "melody"
+    },
+    {
+      "note": "E5",
+      "beat": 48,
+      "duration_beats": 0.5,
+      "role": "melody"
+    },
+    {
+      "note": "D5",
+      "beat": 48.5,
+      "duration_beats": 0.5,
+      "role": "melody"
+    },
+    {
+      "note": "C4",
+      "beat": 49,
+      "duration_beats": 0.25,
+      "role": "accompaniment"
+    },
+    {
+      "note": "C5",
+      "beat": 49,
+      "duration_beats": 1.5,
+      "role": "melody"
+    },
+    {
+      "note": "D5",
+      "beat": 50.5,
+      "duration_beats": 0.5,
+      "role": "melody"
+    },
+    {
+      "note": "E5",
+      "beat": 51,
+      "duration_beats": 0.5,
+      "role": "melody"
+    },
+    {
+      "note": "F5",
+      "beat": 51.5,
+      "duration_beats": 0.5,
+      "role": "melody"
+    },
+    {
+      "note": "C4",
+      "beat": 52,
+      "duration_beats": 0.25,
+      "role": "accompaniment"
+    },
+    {
+      "note": "G5",
+      "beat": 52,
+      "duration_beats": 2,
+      "role": "melody"
+    },
+    {
+      "note": "C6",
+      "beat": 54,
+      "duration_beats": 0.5,
+      "role": "melody"
+    },
+    {
+      "note": "B5",
+      "beat": 54.5,
+      "duration_beats": 0.5,
+      "role": "melody"
+    },
+    {
+      "note": "F4",
+      "beat": 55,
+      "duration_beats": 0.25,
+      "role": "accompaniment"
+    },
+    {
+      "note": "A5",
+      "beat": 55,
+      "duration_beats": 2,
+      "role": "melody"
+    },
+    {
+      "note": "A5",
+      "beat": 57,
+      "duration_beats": 1,
+      "role": "melody"
+    },
+    {
+      "note": "C4",
+      "beat": 58,
+      "duration_beats": 0.25,
+      "role": "accompaniment"
+    },
+    {
+      "note": "G5",
+      "beat": 58,
+      "duration_beats": 3,
+      "role": "melody"
+    },
+    {
+      "note": "A3",
+      "beat": 61,
+      "duration_beats": 0.25,
+      "role": "accompaniment"
+    },
+    {
+      "note": "C6",
+      "beat": 61,
+      "duration_beats": 1,
+      "role": "melody"
+    },
+    {
+      "note": "B5",
+      "beat": 62,
+      "duration_beats": 1,
+      "role": "melody"
+    },
+    {
+      "note": "A5",
+      "beat": 63,
+      "duration_beats": 1,
+      "role": "melody"
+    },
+    {
+      "note": "G3",
+      "beat": 64,
+      "duration_beats": 0.25,
+      "role": "accompaniment"
+    },
+    {
+      "note": "G5",
+      "beat": 64,
+      "duration_beats": 1,
+      "role": "melody"
+    },
+    {
+      "note": "A5",
+      "beat": 65,
+      "duration_beats": 1,
+      "role": "melody"
+    },
+    {
+      "note": "B5",
+      "beat": 66,
+      "duration_beats": 1,
+      "role": "melody"
+    },
+    {
+      "note": "C4",
+      "beat": 67,
+      "duration_beats": 0.25,
+      "role": "accompaniment"
+    },
+    {
+      "note": "C6",
+      "beat": 67,
+      "duration_beats": 1,
+      "role": "melody"
+    },
+    {
+      "note": "G5",
+      "beat": 68,
+      "duration_beats": 1,
+      "role": "melody"
+    },
+    {
+      "note": "F5",
+      "beat": 69,
+      "duration_beats": 1,
+      "role": "melody"
+    },
+    {
+      "note": "C4",
+      "beat": 70,
+      "duration_beats": 0.25,
+      "role": "accompaniment"
+    },
+    {
+      "note": "E5",
+      "beat": 70,
+      "duration_beats": 2,
+      "role": "melody"
+    }
+  ]
+}
