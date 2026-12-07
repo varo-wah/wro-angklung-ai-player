@@ -1,17 +1,11 @@
-.pitch-page { max-width: 950px; color: var(--ink); }
-.pitch-page h1 { font: 500 clamp(2rem, 5vw, 3.6rem)/1.1 Georgia, serif; }
-.pitch-page > p { color: var(--muted); margin-block: 12px; }
-.pitch-stage { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 28px; align-items: center; background: #193b30; color: #f5f7e5; padding: clamp(18px,4vw,36px); margin-top: 24px; border-radius: 16px; }
-.pitch-page small { display: block; font-size: .85rem; }
-.pitch-stage strong { font-size: clamp(3rem,8vw,6rem); line-height: 1; font-variant-numeric: tabular-nums; }
-.pitch-stage h2 { margin-block: 5px; font-size: clamp(1.4rem,3vw,2rem); }
-.pitch-stage a, .pitch-page li a { display: inline-block; margin-top: 6px; text-decoration: underline; }
-.pitch-controls { display: flex; gap: 8px; margin: 14px 0 24px; }
-.pitch-controls button { border: 1px solid var(--line); padding: 10px 16px; border-radius: 8px; }
-.pitch-controls button:first-child, .pitch-page li[aria-current] { background: var(--selected); color: var(--selected-ink); }
-.pitch-page ol { list-style: none; padding: 0; margin-top: 10px; }
-.pitch-page li { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 10px; border-bottom: 1px solid var(--line); }
-.pitch-page time { min-width: 6em; font-variant-numeric: tabular-nums; }
-.pitch-page li small { color: var(--muted); }
-.pitch-page li a { margin-left: auto; }
-@media (max-width: 600px) { .pitch-stage { grid-template-columns: 1fr; gap: 14px; } }
+.carol-demo { max-width: 1000px; color: var(--ink); }
+.carol-demo header > span { font-size: .9rem; color: var(--muted); }
+.carol-demo h1, .carol-stage h2 { font: 500 clamp(2rem, 4vw, 3.5rem)/1.08 Georgia, serif; margin: 8px 0 18px; }
+.carol-stage { display: grid; grid-template-columns: minmax(80px, 180px) 1fr; align-items: center; gap: clamp(16px,4vw,42px); background: #18392e; color: #f8f5e8; padding: clamp(16px,3vw,30px); border-radius: 16px; }
+.carol-stage img { width: 100%; border-radius: 5px; }
+.carol-stage p { line-height: 1.45; max-width: 48ch; margin-bottom: 14px; }
+.carol-demo footer { display: flex; gap: 10px; justify-content: flex-end; margin-block: 18px; }
+.carol-stage button, .carol-demo footer button { border-radius: 24px; padding: 10px 18px; font-weight: 600; background: var(--selected); color: var(--selected-ink); }
+.carol-stage strong { font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+.carol-demo .join-panel, .carol-demo .conduct-view { margin-top: 16px; }
+@media (max-width: 550px) { .carol-stage { grid-template-columns: 74px minmax(0,1fr); align-items: start; } .carol-stage h2 { font-size: 1.5rem; } }

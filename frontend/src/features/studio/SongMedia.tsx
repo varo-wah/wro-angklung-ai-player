@@ -86,7 +86,7 @@ function SongDisplay({ song, playing, onClose }: { song?: DisplaySong; playing: 
       <div className="song-display-caption">
         <span className="song-display-state">{playing ? "Now playing" : "Selected song"}</span>
         <h1>{song?.title || "Choose a song"}</h1>
-        {release && <a href={release.url} target="_blank" rel="noreferrer" title="View recording on Apple Music">{release.artist}</a>}
+        {release && <a href={release.url} target="_blank" rel="noreferrer" title={release.artwork.startsWith("/") ? "View artwork source" : "View recording on Apple Music"}>{release.artist}</a>}
       </div>
     </div>
   </dialog>;

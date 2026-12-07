@@ -1,84 +1,112 @@
 "use client";
 
-import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { ConductView } from "@/features/conduct/ConductView";
+import { PlayAlong } from "@/features/studio/PlayAlong";
+import { useStudio } from "@/features/studio/runtime/useStudio";
+import { songTimeScale } from "@/lib/speakerPart";
+import "../conduct/conduct.css";
 import "./presentation.css";
 
-const cues = [
-  { start: 0, title: "One angklung", speaker: "Varo → Edmund", line: "Introduce the bamboo instrument. Shake once, let it ring, then ask where the other notes come from." },
-  { start: 35, title: "From one shake to the rack", speaker: "Edmund → Samuel", line: "William runs one linkage revolution. Trace the rocker and clamp, then follow one motor cable to its driver and reveal the 18 stations." },
-  { start: 95, title: "Last Christmas and calibration", speaker: "William", line: "Show the shift from D major to C major. F-sharp becomes E. Point to one motor’s power setting and explain how you balance two notes." },
-  { start: 140, title: "Let the rack play", speaker: "Edmund", line: "Start the rehearsed song. Give the judges 15–20 seconds to listen and stop at a musical break.", href: "/studio", action: "Open player" },
-  { start: 165, title: "Human conducting", speaker: "Varo", line: "Show one cue from the Bandung clip, then give the rack a rehearsed hand cue.", href: "/studio/conduct", action: "Open Conduct" },
-  { start: 195, title: "Play Along · optional", speaker: "Samuel + Edmund", line: "Samuel introduces the hand signs. Edmund holds up his angklung and plays on his cue.", href: "/studio/play-along", action: "Open Play Along" },
-  { start: 220, title: "Business model", speaker: "Samuel", line: "Show the canvas. Give a buyer, a renter, and the cost of building and calibrating one rack." },
-  { start: 236, title: "The next rack", speaker: "Varo", line: "Show the V2 diagram. Explain chromatic notes and how a microphone could help calibrate motor power." },
-  { start: 251, title: "Impact and closing", speaker: "Edmund → Varo → team", line: "Lift the opening angklung. Give the restaurant and classroom examples, then deliver the team closing." },
-];
-const target = 280;
-const limit = 300;
-const key = "studio.presentation.timer.v1";
-type Clock = { elapsed: number; started: number | null };
-const initial: Clock = { elapsed: 0, started: null };
-function format(seconds: number) {
-  return Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
-}
+const carol = "we_wish_you_a_merry_christmas";
+const titles = ["Hear the angklung", "Your turn to conduct", "Play together"];
+const cover = "/songs/artwork/christmas-carols.webp";
 
 export default function PresentationPage() {
-  const [clock, setClock] = useState(initial);
-  const [now, setNow] = useState(0);
-  const [ready, setReady] = useState(false);
-  useEffect(() => {
-    try {
-      const saved = JSON.parse(sessionStorage.getItem(key) ?? "null");
-      if (saved && Number.isFinite(saved.elapsed) && saved.elapsed >= 0 &&
-          (saved.started === null || Number.isFinite(saved.started))) setClock(saved);
-    } catch { /* The timer also works when storage is unavailable. */ }
-    setNow(Date.now());
-    setReady(true);
-  }, []);
-  useEffect(() => {
-    if (clock.started === null) return;
-    const timer = window.setInterval(() => setNow(Date.now()), 200);
-    return () => clearInterval(timer);
-  }, [clock.started]);
-  function update(next: Clock) {
-    setNow(Date.now());
-    setClock(next);
-    try { sessionStorage.setItem(key, JSON.stringify(next)); } catch { /* Use in-memory state. */ }
+  const { snapshot, actions, outputLabel } = useStudio();
+  const latest = useRef(actions);
+  latest.current = actions;
+  const ownsOutput = useRef(false);
+  const [slide, setSlide] = useState(0);
+  const [deadline, setDeadline] = useState<number | null>(null);
+  const [remaining, setRemaining] = useState(20);
+  const [done, setDone] = useState(false);
+  const [autoReplay, setAutoReplay] = useState(false);
+  const selected = snapshot.selectedSongId === carol;
+  const song = selected ? snapshot.song : null;
+  // The arrangement changes from “Christmas wishes” to “Good tidings” at beat 24.
+  const excerpt = song ? 24 * 60 / song.tempo_bpm * songTimeScale(song, snapshot.preferences.tempo)
+    : 24 * 60 / 130 * (snapshot.preferences.tempo === "slower" ? 1.25 : 1);
+  const available = snapshot.catalog.some(entry => entry.id === carol);
+  const playing = selected && snapshot.playback === "playing";
+  function play() {
+    ownsOutput.current = true;
+    setDone(false);
+    void latest.current.playSong(carol);
   }
-  const running = clock.started !== null;
-  const seconds = Math.floor((clock.elapsed + (clock.started === null ? 0 : Math.max(0, now - clock.started))) / 1000);
-  const index = cues.findLastIndex(cue => cue.start <= seconds);
-  const cue = cues[index];
-  const next = cues[index + 1];
-  const finished = seconds >= target;
-
-  return <section className="pitch-page">
-    <h1>Presentation</h1>
-    <p>Team rehearsal target 4:40 · Presentation limit 5:00</p>
-    <section className="pitch-stage" aria-label="Presenter clock">
-      <div><small>Elapsed</small><strong role="timer">{format(seconds)}</strong></div>
-      <div aria-live="polite"><small>{finished ? "Timing" : cue.speaker}</small>
-        <h2>{seconds >= limit ? "Time for questions" : finished ? "Closing buffer" : cue.title}</h2>
-        <p>{finished ? "Hold the rack in view for the judges." : cue.line}</p>
-        {!finished && cue.href && <Link href={cue.href}>{cue.action} ↗</Link>}
+  useEffect(() => () => { if (ownsOutput.current) latest.current.stop(); }, []);
+  useEffect(() => {
+    if (slide === 1 || !ownsOutput.current || !playing) return;
+    const timer = window.setTimeout(() => {
+      latest.current.stop();
+      setDone(true);
+    }, Math.max(0, excerpt - snapshot.positionSeconds) * 1000);
+    return () => clearTimeout(timer);
+  }, [slide, playing, excerpt, snapshot.positionSeconds]);
+  useEffect(() => {
+    if (slide !== 1) return;
+    if (snapshot.conductReady && deadline === null) setDeadline(Date.now() + 20_000);
+    if (!snapshot.conductReady && deadline !== null) {
+      setDeadline(null);
+      setRemaining(20);
+    }
+  }, [slide, snapshot.conductReady, deadline]);
+  useEffect(() => {
+    if (slide !== 1 || deadline === null || !snapshot.conductReady) return;
+    const tick = () => {
+      const left = Math.max(0, (deadline - Date.now()) / 1000);
+      setRemaining(left);
+      if (left === 0) {
+        latest.current.stop();
+        setDone(false);
+        setSlide(2);
+        setAutoReplay(true);
+      }
+    };
+    tick();
+    const timer = window.setInterval(tick, 100);
+    return () => clearInterval(timer);
+  }, [slide, deadline, snapshot.conductReady]);
+  useEffect(() => {
+    if (slide === 2 && autoReplay) {
+      setAutoReplay(false);
+      ownsOutput.current = true;
+      void latest.current.playSong(carol);
+    }
+  }, [slide, autoReplay]);
+  function go(next: number) {
+    latest.current.stop();
+    ownsOutput.current = true;
+    setAutoReplay(false);
+    setDeadline(null);
+    setRemaining(20);
+    setDone(false);
+    setSlide(next);
+    if (next === 1 && !selected) void latest.current.selectSong(carol);
+  }
+  return <section className="carol-demo" aria-label="Christmas demo slideshow">
+    <header><span>Slide {slide + 1} of 3 · {outputLabel}</span><h1>{titles[slide]}</h1></header>
+    <div className="carol-stage">
+      <img src={cover} alt="Vintage illustrated Christmas Carols cover" />
+      <div><h2>We Wish You a Merry Christmas</h2>
+        <p>{slide === 1 ? "Start the camera and enable conducting. Follow the opening melody with your hand." :
+          slide === 2 ? "Follow the hand signs as the angklung plays the refrain again." : "Listen to the opening refrain, then advance when you’re ready."}</p>
+        {slide === 1 ? <strong role="timer">{Math.ceil(remaining)} seconds</strong> :
+          <button disabled={!available || snapshot.playback === "starting"} onClick={() => {
+            if (playing) { latest.current.stop(); setDone(false); } else play();
+          }}>{playing ? "Stop excerpt" : done ? "Replay excerpt" : "Play excerpt"}</button>}
+        {done && <p role="status">Refrain complete.</p>}
       </div>
-    </section>
-    <p>{finished ? (seconds >= limit ? "Presentation limit reached" : format(limit - seconds) + " until the limit") :
-      format((next?.start ?? target) - seconds) + " until " + (next?.title ?? "the target finish")}</p>
-    <div className="pitch-controls">
-      <button disabled={!ready} onClick={() => update(clock.started === null
-        ? { elapsed: clock.elapsed, started: Date.now() }
-        : { elapsed: clock.elapsed + Math.max(0, Date.now() - clock.started), started: null })}>
-        {running ? "Pause timer" : clock.elapsed ? "Resume timer" : "Start presentation"}</button>
-      <button disabled={running || !clock.elapsed} onClick={() => update(initial)}>Reset</button>
     </div>
-    <h2>Running order</h2>
-    <ol>{cues.map((item, i) => <li key={item.start} aria-current={!finished && index === i ? "step" : undefined}>
-      <time>{format(item.start)}–{format(cues[i + 1]?.start ?? target)}</time>
-      <span>{item.title}<small>{item.speaker}</small></span>
-      {item.href && <Link href={item.href}>{item.action}</Link>}
-    </li>)}</ol>
+    {selected && snapshot.schedule && (slide === 2 || (slide === 1 && deadline !== null)) &&
+      <PlayAlong schedule={snapshot.schedule} seconds={slide === 1 ? (20 - remaining) * excerpt / 20 : snapshot.positionSeconds}
+        playback={slide === 1 ? "playing" : done ? "ended" : snapshot.playback} />}
+    {slide === 1 && <ConductView />}
+    {snapshot.error && <p role="alert">{snapshot.error}</p>}
+    <footer>
+      {slide > 0 && <button onClick={() => go(slide - 1)}>Back</button>}
+      {slide < 2 ? <button onClick={() => go(slide + 1)}>{slide === 1 ? "Skip to replay" : "Next · Conduct"}</button>
+        : <button onClick={() => go(0)}>Restart demo</button>}
+    </footer>
   </section>;
 }
