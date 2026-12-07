@@ -251,6 +251,12 @@
       "role": "melody"
     },
     {
+      "note": "G3",
+      "beat": 21,
+      "duration_beats": 0.25,
+      "role": "accompaniment"
+    },
+    {
       "note": "B4",
       "beat": 21,
       "duration_beats": 1,
@@ -429,6 +435,12 @@
       "beat": 44,
       "duration_beats": 1,
       "role": "melody"
+    },
+    {
+      "note": "G3",
+      "beat": 45,
+      "duration_beats": 0.25,
+      "role": "accompaniment"
     },
     {
       "note": "B4",
