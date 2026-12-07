@@ -16,6 +16,7 @@ export default function PresentationPage() {
   const { snapshot, actions, outputLabel } = useStudio();
   const latest = useRef(actions);
   latest.current = actions;
+  const previousTempo = useRef<"normal" | "slower" | null>(null);
   const ownsOutput = useRef(false);
   const [slide, setSlide] = useState(0);
   const [deadline, setDeadline] = useState<number | null>(null);
@@ -29,12 +30,27 @@ export default function PresentationPage() {
     : 24 * 60 / 130 * (snapshot.preferences.tempo === "slower" ? 1.25 : 1);
   const available = snapshot.catalog.some(entry => entry.id === carol);
   const playing = selected && snapshot.playback === "playing";
+  function restoreTempo() {
+    const tempo = previousTempo.current;
+    previousTempo.current = null;
+    if (tempo !== null) latest.current.setTempo(tempo);
+  }
+  useEffect(() => {
+    if (slide !== 2) return;
+    if (snapshot.preferences.tempo !== "slower" && previousTempo.current === null) {
+      previousTempo.current = snapshot.preferences.tempo;
+      latest.current.setTempo("slower");
+    }
+  }, [slide, snapshot.preferences.tempo]);
   function play() {
     ownsOutput.current = true;
     setDone(false);
     void latest.current.playSong(carol);
   }
-  useEffect(() => () => { if (ownsOutput.current) latest.current.stop(); }, []);
+  useEffect(() => () => {
+    if (ownsOutput.current) latest.current.stop();
+    restoreTempo();
+  }, []);
   useEffect(() => {
     if (slide === 1 || !ownsOutput.current || !playing) return;
     const timer = window.setTimeout(() => {
@@ -68,12 +84,12 @@ export default function PresentationPage() {
     return () => clearInterval(timer);
   }, [slide, deadline, snapshot.conductReady]);
   useEffect(() => {
-    if (slide === 2 && autoReplay) {
+    if (slide === 2 && autoReplay && snapshot.preferences.tempo === "slower") {
       setAutoReplay(false);
       ownsOutput.current = true;
       void latest.current.playSong(carol);
     }
-  }, [slide, autoReplay]);
+  }, [slide, autoReplay, snapshot.preferences.tempo]);
   function go(next: number) {
     latest.current.stop();
     ownsOutput.current = true;
@@ -81,6 +97,7 @@ export default function PresentationPage() {
     setDeadline(null);
     setRemaining(20);
     setDone(false);
+    if (slide === 2) restoreTempo();
     setSlide(next);
     if (next === 1 && !selected) void latest.current.selectSong(carol);
   }
@@ -90,9 +107,9 @@ export default function PresentationPage() {
       <img src={cover} alt="Vintage illustrated Christmas Carols cover" />
       <div><h2>We Wish You a Merry Christmas</h2>
         <p>{slide === 1 ? "Start the camera and enable conducting. Follow the opening melody with your hand." :
-          slide === 2 ? "Follow the hand signs as the angklung plays the refrain again." : "Listen to the opening refrain, then advance when you’re ready."}</p>
+          slide === 2 ? "Follow the hand signs at 104 BPM." : "Listen to the opening refrain, then advance when you’re ready."}</p>
         {slide === 1 ? <strong role="timer">{Math.ceil(remaining)} seconds</strong> :
-          <button disabled={!available || snapshot.playback === "starting"} onClick={() => {
+          <button disabled={!available || (slide === 2 && snapshot.preferences.tempo !== "slower") || snapshot.playback === "starting"} onClick={() => {
             if (playing) { latest.current.stop(); setDone(false); } else play();
           }}>{playing ? "Stop excerpt" : done ? "Replay excerpt" : "Play excerpt"}</button>}
         {done && <p role="status">Refrain complete.</p>}
