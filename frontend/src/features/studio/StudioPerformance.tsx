@@ -68,10 +68,15 @@ export function StudioPerformance({ playAlong = false }: { playAlong?: boolean }
             <div className="performance-section-heading"><h2>{playAlong ? "Play-along songs" : "Your library"} <span>{library.length}</span></h2></div>
             <div className="performance-library-tools">
               <label className="studio-search"><Icon name="search" size={19} /><input aria-label="Search performance library" placeholder="Search songs…" value={query} onChange={(event) => setQuery(event.target.value)} /></label>
-              <select aria-label="Filter collection" value={group} onChange={(event) => setGroup(event.target.value)}>
+              {!playAlong && <select aria-label="Filter collection" value={group} onChange={(event) => setGroup(event.target.value)}>
                 <option value="all">All collections</option>{categories.map((category) => <option key={category.id} value={category.id}>{category.label}</option>)}
-              </select>
+              </select>}
             </div>
+            {playAlong && <div className="performance-library-tabs" role="group" aria-label="Filter by collection">
+              {[{ id: "all", label: "All collections" }, ...categories].map(category =>
+                <button key={category.id} type="button" aria-pressed={group === category.id}
+                  onClick={() => setGroup(category.id)}>{category.label}</button>)}
+            </div>}
             <div className="performance-library-tabs" aria-label="Library view">
               {[["all", "All songs"], ["favorites", "Favourites"], ["recent", "Recently played"]].map(([value, label]) =>
                 <button key={value} aria-pressed={collection === value} onClick={() => setCollection(value)}>{label}</button>)}
