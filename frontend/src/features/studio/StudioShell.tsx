@@ -9,6 +9,7 @@ import { StudioAppearanceControls } from "./StudioAppearance";
 import { APPEARANCE_BOOTSTRAP } from "./runtime/preferences";
 
 export type IconName =
+  | "presentation"
   | "ensemble"
   | "home"
   | "library"
@@ -44,6 +45,7 @@ export type IconName =
   | "check";
 export function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
   const paths: Record<IconName, ReactNode> = {
+    presentation: <><rect x="3" y="3" width="18" height="13" rx="2" /><path d="M12 16v5m-5 0 5-3 5 3" /></>,
     ensemble: <><circle cx="8" cy="8" r="3" /><path d="M2 20v-2a6 6 0 0 1 12 0v2m2-15a3 3 0 0 1 0 6m1 3a5 5 0 0 1 5 5v1" /></>,
     music: <><path d="M9 18V5l11-2v13M9 9l11-2" /><ellipse cx="6" cy="18" rx="3" ry="3" /><ellipse cx="17" cy="16" rx="3" ry="3" /></>,
     conduct: <path d="M8 12V5a1.5 1.5 0 0 1 3 0v6-7.5a1.5 1.5 0 0 1 3 0V11 5a1.5 1.5 0 0 1 3 0v7-3.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-1a6 6 0 0 1-4.8-2.4L3 13a1.6 1.6 0 0 1 2.5-2l2.5 3" />,
@@ -162,6 +164,7 @@ export function StudioShell({ children }: { children: ReactNode }) {
   const secondaryRoutes = ["/studio/conduct", "/studio/manual", "/studio/settings"];
   const navigation: [string, string, IconName][] = [
     ["/studio", "Player", "music"],
+    ["/studio/presentation", "Presentation", "presentation"],
     ["/studio/play-along", "Play Along", "ensemble"],
     ["/studio/library", "Library", "library"],
     ["/studio/playlists", "Playlists", "playlist"],

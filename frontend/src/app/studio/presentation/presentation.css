@@ -1,0 +1,17 @@
+.pitch-page { max-width: 950px; color: var(--ink); }
+.pitch-page h1 { font: 500 clamp(2rem, 5vw, 3.6rem)/1.1 Georgia, serif; }
+.pitch-page > p { color: var(--muted); margin-block: 12px; }
+.pitch-stage { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 28px; align-items: center; background: #193b30; color: #f5f7e5; padding: clamp(18px,4vw,36px); margin-top: 24px; border-radius: 16px; }
+.pitch-page small { display: block; font-size: .85rem; }
+.pitch-stage strong { font-size: clamp(3rem,8vw,6rem); line-height: 1; font-variant-numeric: tabular-nums; }
+.pitch-stage h2 { margin-block: 5px; font-size: clamp(1.4rem,3vw,2rem); }
+.pitch-stage a, .pitch-page li a { display: inline-block; margin-top: 6px; text-decoration: underline; }
+.pitch-controls { display: flex; gap: 8px; margin: 14px 0 24px; }
+.pitch-controls button { border: 1px solid var(--line); padding: 10px 16px; border-radius: 8px; }
+.pitch-controls button:first-child, .pitch-page li[aria-current] { background: var(--selected); color: var(--selected-ink); }
+.pitch-page ol { list-style: none; padding: 0; margin-top: 10px; }
+.pitch-page li { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 10px; border-bottom: 1px solid var(--line); }
+.pitch-page time { min-width: 6em; font-variant-numeric: tabular-nums; }
+.pitch-page li small { color: var(--muted); }
+.pitch-page li a { margin-left: auto; }
+@media (max-width: 600px) { .pitch-stage { grid-template-columns: 1fr; gap: 14px; } }
